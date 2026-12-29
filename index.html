@@ -1,0 +1,3185 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>রেজাউল'স লার্নিং পয়েন্ট — স্মার্ট কোচিং ম্যানেজমেন্ট</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bd-green: #006a4e;
+      --bd-green-dark: #004d38;
+      --bd-green-light: #008a65;
+      --bd-green-soft: #e6f3ee;
+      --bd-red: #f42a41;
+      --bd-red-dark: #d11b30;
+      --bd-red-soft: #ffe6ea;
+      --bg: #eef6f3;
+      --surface: #ffffff;
+      --surface-alt: #f4f9f7;
+      --text: #0f241d;
+      --muted: #527065;
+      --border: #d0e4dc;
+      --radius: 20px;
+      --shadow: 0 10px 26px rgba(0, 106, 78, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(0, 106, 78, 0.14), transparent 38%),
+        radial-gradient(circle at bottom left, rgba(244, 42, 65, 0.09), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 98px;
+    }
+
+    .ico {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .ico-lg { width: 24px; height: 24px; }
+
+    /* Clean Bangladesh Flag Green Lock Screen matching 1486.png */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: linear-gradient(160deg, #0b7a5c 0%, #006a4e 52%, #004c38 100%);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      overflow: hidden;
+    }
+    .lock-screen.unlocked { display: none; }
+
+    .lock-glass-card {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.08) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.26);
+      border-radius: 30px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .lock-flag-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      background: #ffffff;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .lock-flag-rect {
+      width: 58px;
+      height: 36px;
+      border-radius: 6px;
+      background: #006a4e;
+      position: relative;
+    }
+    .lock-flag-rect::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f42a41;
+      top: 50%;
+      left: 45%;
+      transform: translate(-50%, -50%);
+    }
+
+    .lock-emblem {
+      width: 170px; height: 112px; border-radius: 22px; background: rgba(255, 255, 255, 0.96);
+      margin: 0 auto 18px; display: grid; place-items: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .flag-icon {
+      width: 140px; height: 84px; background: var(--bd-green); border-radius: 6px;
+      position: relative; display: inline-block; box-shadow: 0 8px 18px rgba(0, 106, 78, 0.4);
+    }
+    .flag-icon::after {
+      content: ""; width: 56px; height: 56px; background: var(--bd-red); border-radius: 50%;
+      position: absolute; top: 50%; left: 45%; transform: translate(-50%, -50%);
+    }
+
+    .lock-glass-card h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+    .lock-glass-card p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 18px;
+    }
+
+    /* PIN Input Dots (Large white circle by default, solid red when entered) */
+    .pin-dots { display: flex; justify-content: center; gap: 18px; margin-bottom: 24px; }
+    .pin-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+      transition: all 0.16s ease;
+    }
+    .pin-dot.filled {
+      background: #f42a41;
+      border-color: #ffffff;
+      transform: scale(1.16);
+      box-shadow: 0 0 14px rgba(244, 42, 65, 0.85);
+    }
+    .pin-dots.error .pin-dot { border-color: #ff9aa6; background: #ff9aa6; }
+    .pin-dots.shake { animation: pinShake 0.35s ease; }
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    /* Rounded Soft Green Keypad matching 1486.png */
+    .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .pin-key {
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: 700;
+      height: 62px;
+      border-radius: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .pin-key:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .pin-key:active {
+      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .pin-key.key-action {
+      font-size: 16px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .lock-error-msg { min-height: 20px; margin-top: 12px; font-size: 13px; font-weight: 600; color: #ffd1d7; }
+
+    /* Topbar & Simple/Clean Iconic Home Button */
+    .topbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--bd-green-soft);
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; position: sticky; top: 0; z-index: 20;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .iconic-home-btn {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, var(--bd-green) 0%, var(--bd-green-light) 68%, var(--bd-red) 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 106, 78, 0.32), 0 0 0 2px rgba(244, 42, 65, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .iconic-home-btn::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bd-red);
+      border: 2px solid #ffffff;
+    }
+    .iconic-home-btn:hover { transform: translateY(-2px) scale(1.03); }
+    .iconic-home-btn:active { transform: scale(0.94); }
+
+    .page-title {
+      font-size: 16.5px; font-weight: 700; color: var(--bd-green-dark);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .content { padding: 16px; max-width: 1080px; width: 100%; margin: 0 auto; }
+    .section { display: none; animation: fadeSlide 0.2s ease; }
+    .section.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Special Back-to-Home Banner Button (Flag Theme) */
+    .back-home-btn {
+      width: 100%;
+      border: 1.5px solid var(--bd-green);
+      background: linear-gradient(90deg, var(--bd-green-soft) 0%, #ffffff 60%, var(--bd-red-soft) 100%);
+      color: var(--bd-green-dark);
+      font-family: inherit; font-size: 15.5px; font-weight: 700;
+      padding: 12px 16px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      cursor: pointer; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .back-home-btn:active { transform: scale(0.98); }
+
+    .hero-banner {
+      background: linear-gradient(125deg, #004230 0%, #006a4e 60%, #008562 100%);
+      color: #ffffff; border-radius: 20px; padding: 12px 14px;
+      box-shadow: 0 10px 22px rgba(0, 106, 78, 0.24); margin-bottom: 12px;
+      position: relative; overflow: hidden;
+    }
+    .hero-banner::before {
+      content: ""; position: absolute; width: 112px; height: 112px;
+      border-radius: 50%; background: var(--bd-red); right: -34px; top: -34px; opacity: 0.9;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255, 255, 255, 0.18); padding: 2px 9px;
+      border-radius: 999px; font-size: 10.5px; font-weight: 600; margin-bottom: 4px; position: relative; z-index: 2;
+    }
+    .hero-title { font-size: 17px; font-weight: 700; margin-bottom: 1px; line-height: 1.25; position: relative; z-index: 2; }
+    .hero-sub { font-size: 11.5px; color: #e2f5ee; margin-bottom: 7px; line-height: 1.3; position: relative; z-index: 2; }
+    .quick-roll-row { display: flex; gap: 8px; position: relative; z-index: 2; }
+    .quick-roll-row input {
+      flex: 1; border: none; border-radius: 12px; padding: 11px 14px;
+      font-weight: 700; background: #ffffff; color: var(--text);
+    }
+
+    .home-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 720px) { .home-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+
+    .home-card-btn {
+      border: 1px solid var(--border); background: var(--surface); border-radius: 22px;
+      padding: 16px 14px; text-align: left; font-family: inherit; cursor: pointer;
+      display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .home-card-btn:hover { transform: translateY(-3px); border-color: var(--bd-green); }
+
+    /* National Flag themed Icon Color inside cards */
+    .card-ico-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--bd-green-soft) 0%, #ffffff 100%);
+      border: 1.5px solid rgba(0, 106, 78, 0.25);
+      color: var(--bd-green);
+      box-shadow: 0 4px 10px rgba(0, 106, 78, 0.08);
+    }
+    .home-card-btn:nth-child(even) .card-ico-box {
+      background: linear-gradient(135deg, var(--bd-red-soft) 0%, #ffffff 100%);
+      border-color: rgba(244, 42, 65, 0.28);
+      color: var(--bd-red);
+      box-shadow: 0 4px 10px rgba(244, 42, 65, 0.08);
+    }
+
+    .home-card-title { font-size: 15px; font-weight: 700; color: var(--bd-green-dark); }
+    .home-card-sub { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 16.5px; font-weight: 700; color: var(--bd-green-dark);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 13px; font-weight: 600; color: #2b463d; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #c2d8ce;
+      border-radius: 12px; font-size: 14px; font-family: inherit; background: #ffffff; color: var(--text);
+    }
+
+    .btn {
+      border: 1px solid transparent; border-radius: 12px; padding: 10px 14px;
+      font-size: 13.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: var(--bd-green); color: #ffffff; }
+    .btn-red { background: var(--bd-red); color: #ffffff; }
+    .btn-danger { background: var(--bd-red-soft); color: var(--bd-red-dark); border-color: #ffc2ca; }
+    .btn-outline { background: #ffffff; color: var(--bd-green-dark); border-color: #b7d3c6; }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 10px; }
+
+    .order-list { display: flex; flex-direction: column; gap: 8px; }
+    .order-item {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 14px; border-radius: 14px;
+      background: var(--bd-green-soft); border: 1px solid var(--border);
+    }
+    .order-item-left { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--bd-green-dark); }
+    .order-num {
+      width: 28px; height: 28px; border-radius: 9px; background: var(--bd-green);
+      color: #ffffff; display: grid; place-items: center; font-size: 13px;
+    }
+    .order-item:nth-child(even) .order-num { background: var(--bd-red); }
+    .order-actions { display: flex; gap: 6px; }
+
+    .sms-preview-box {
+      border: 2px dashed var(--bd-green);
+      background: linear-gradient(135deg, var(--bd-green-soft) 0%, var(--bd-red-soft) 100%);
+      border-radius: 16px; padding: 14px 16px; margin-top: 12px;
+    }
+    .sms-preview-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+      font-size: 13px; font-weight: 700; color: var(--bd-green-dark);
+    }
+    .sms-preview-text {
+      background: #ffffff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; font-size: 14px; white-space: pre-wrap;
+    }
+
+    .preset-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .chip-btn {
+      border: 1px solid var(--bd-green); background: var(--bd-green-soft); color: var(--bd-green-dark);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+    }
+    .chip-btn.active, .chip-btn:hover { background: var(--bd-green); color: #ffffff; }
+
+    .day-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .day-tab {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; white-space: nowrap;
+    }
+    .day-tab.active { background: var(--bd-green); color: #ffffff; border-color: var(--bd-green); }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: var(--bd-green-soft); color: var(--bd-green-dark); font-weight: 700; }
+
+    .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .badge-green { background: #d6efe5; color: var(--bd-green-dark); }
+    .badge-red { background: var(--bd-red-soft); color: var(--bd-red-dark); }
+    .badge-warn { background: #fef3c7; color: #b45309; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-box { border-radius: 16px; padding: 14px 16px; color: #ffffff; }
+    .kpi-box.green { background: linear-gradient(135deg, #006a4e, #009970); }
+    .kpi-box.red { background: linear-gradient(135deg, #f42a41, #c81e32); }
+    .kpi-val { font-size: 21px; font-weight: 700; }
+
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      border-top: 2px solid var(--bd-green-soft); display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 10px; box-shadow: 0 -6px 20px rgba(0, 106, 78, 0.08);
+    }
+    .bnav-btn {
+      border: none; background: transparent; color: #5f6b67; font-family: inherit;
+      font-size: 11.5px; font-weight: 600; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; padding: 6px 2px; cursor: pointer; border-radius: 12px;
+    }
+    .bnav-btn.active { color: var(--bd-green); background: var(--bd-green-soft); font-weight: 700; }
+
+    .toast {
+      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%) translateY(10px);
+      background: var(--bd-green-dark); color: #ffffff; padding: 10px 18px;
+      border-radius: 12px; font-size: 13.5px; z-index: 400; opacity: 0; pointer-events: none; transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    body.printing-routine-pdf .section:not(#sec-routine),
+    body.printing-routine-pdf #sec-routine > .back-home-btn,
+    body.printing-routine-pdf #sec-routine > .card:not(:nth-of-type(2)) {
+      display: none !important;
+    }
+    body.printing-routine-pdf #sec-routine { display: block !important; }
+
+    body.printing-profile-pdf .section:not(#sec-profile),
+    body.printing-profile-pdf #sec-profile > .back-home-btn,
+    body.printing-profile-pdf #sec-profile > .card:first-of-type {
+      display: none !important;
+    }
+    body.printing-profile-pdf #sec-profile { display: block !important; }
+
+    body.printing-attendance-pdf .section:not(#sec-attendance),
+    body.printing-attendance-pdf #sec-attendance > .back-home-btn,
+    body.printing-attendance-pdf #sec-attendance > .card:first-of-type {
+      display: none !important;
+    }
+    body.printing-attendance-pdf #sec-attendance { display: block !important; }
+
+    body.printing-fees-pdf .section:not(#sec-fees),
+    body.printing-fees-pdf #sec-fees > .back-home-btn,
+    body.printing-fees-pdf #sec-fees > .card:first-of-type {
+      display: none !important;
+    }
+    body.printing-fees-pdf #sec-fees { display: block !important; }
+
+    body.printing-exams-pdf .section:not(#sec-exams),
+    body.printing-exams-pdf #sec-exams > .back-home-btn,
+    body.printing-exams-pdf #sec-exams > .card:first-of-type {
+      display: none !important;
+    }
+    body.printing-exams-pdf #sec-exams { display: block !important; }
+    body.printing-att-sheet-only .section:not(#sec-attendance),
+    body.printing-att-sheet-only #sec-attendance > .back-home-btn,
+    body.printing-att-sheet-only #sec-attendance > .card:not(:last-of-type) {
+      display: none !important;
+    }
+    body.printing-att-sheet-only #sec-attendance { display: block !important; }
+    @media print {
+      .topbar, .bottom-nav, .back-home-btn, .lock-screen, .toast { display: none !important; }
+      body { background: #fff; padding-bottom: 0; }
+    }
+
+    /* Full-screen "আস-সালামু আলাইকুম" Welcome Page after unlocking */
+    .salam-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 290;
+      background:
+        radial-gradient(circle at 75% 22%, rgba(244, 42, 65, 0.32), transparent 36%),
+        radial-gradient(circle at 25% 75%, rgba(0, 138, 101, 0.45), transparent 40%),
+        linear-gradient(145deg, #003d2c 0%, #006a4e 58%, #004d38 100%);
+      display: none;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      color: #ffffff;
+      animation: fadeSlide 0.28s ease;
+    }
+    .salam-screen.show {
+      display: grid;
+    }
+    .salam-card {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 32px;
+      padding: 40px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+    .salam-title {
+      font-size: clamp(24px, 6.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+      margin: 14px 0 8px;
+    }
+    .salam-sub {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 24px;
+    }
+    .salam-btn {
+      background: var(--bd-red);
+      color: #ffffff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(244, 42, 65, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .salam-btn:active { transform: scale(0.96); }
+
+    /* Multi-month Due Dropdown & Chips (Screenshot Design) */
+    .due-card-head-soft {
+      background: linear-gradient(90deg, #ffe6ea 0%, #fff1f3 100%);
+      margin: -18px -18px 14px -18px;
+      padding: 14px 18px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      border-bottom: 1px solid #ffd1d8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .due-month-select-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 180px;
+    }
+    .due-picker-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .due-month-picker {
+      flex: 1.4;
+      min-width: 115px;
+      border: 1.5px solid #f4a4b0 !important;
+      background: #fff7f8 !important;
+      color: #8b1e2d !important;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+    .due-year-picker {
+      flex: 0.9;
+      min-width: 88px;
+      border: 1.5px solid #f4a4b0 !important;
+      background: #fff7f8 !important;
+      color: #8b1e2d !important;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 8px;
+      border-radius: 10px;
+    }
+    .due-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .due-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffe6ea;
+      color: #c81e32;
+      border: 1px solid #f9b8c2;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .due-chip-x {
+      border: none;
+      background: transparent;
+      color: #c81e32;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .due-amount-val {
+      color: #d11b30;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* Animated Waving Bangladesh Flag */
+    .bd-wave-flag {
+      display: inline-block;
+      width: 24px;
+      height: 15px;
+      background: #006a4e;
+      border-radius: 2px;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      transform-origin: left center;
+      animation: bdFlagWave 1.8s ease-in-out infinite;
+      border-left: 2px solid #cbd5e1;
+      vertical-align: middle;
+    }
+    .bd-wave-flag::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #f42a41;
+      border-radius: 50%;
+      top: 50%;
+      left: 44%;
+      transform: translate(-50%, -50%);
+    }
+    .bd-wave-flag-sm {
+      width: 18px;
+      height: 11px;
+    }
+    .bd-wave-flag-sm::after {
+      width: 5px;
+      height: 5px;
+    }
+    @keyframes bdFlagWave {
+      0%   { transform: perspective(120px) rotateY(0deg) skewY(0deg); }
+      25%  { transform: perspective(120px) rotateY(14deg) skewY(-3deg); }
+      50%  { transform: perspective(120px) rotateY(0deg) skewY(2deg); }
+      75%  { transform: perspective(120px) rotateY(-12deg) skewY(-2deg); }
+      100% { transform: perspective(120px) rotateY(0deg) skewY(0deg); }
+    }
+    .home-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .btn-emblem-trio {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .emblem-minar, .emblem-soudha {
+      width: 20px;
+      height: 20px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--bd-green-dark);
+      flex-shrink: 0;
+    }
+    .emblem-soudha { color: var(--bd-red-dark); }
+
+    /* Single Large Clear Emblem per Home Card */
+    .emblem-single-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bd-flag-poled {
+      display: inline-flex;
+      align-items: flex-start;
+      height: 36px;
+    }
+    .bd-steel-pole {
+      width: 4px;
+      height: 36px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #94a3b8 0%, #f1f5f9 45%, #64748b 100%);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .bd-steel-pole::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: -1.5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #64748b);
+    }
+    .bd-wave-flag-lg {
+      width: 38px !important;
+      height: 23px !important;
+      margin-left: 1px;
+      margin-top: 2px;
+      border-left: none !important;
+      border-radius: 0 3px 3px 0 !important;
+    }
+    .bd-wave-flag-lg::after {
+      width: 10px !important;
+      height: 10px !important;
+      left: 44% !important;
+    }
+    .emblem-big-svg {
+      width: 42px;
+      height: 38px;
+      display: block;
+    }
+
+    /* Iconic Home Card Shapes & Refined Lock Clock Pill */
+    .home-card-btn {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1.5px solid rgba(0, 106, 78, 0.22);
+      background: linear-gradient(165deg, #ffffff 0%, #f4faf7 100%);
+      box-shadow: 0 12px 26px rgba(0, 106, 78, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .home-card-btn::before {
+      content: "";
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 34% 66% 62% 38% / 41% 35% 65% 59%;
+      right: -28px;
+      bottom: -34px;
+      background: radial-gradient(circle at 30% 30%, rgba(0, 106, 78, 0.14), rgba(0, 106, 78, 0.02));
+      pointer-events: none;
+    }
+    .home-card-btn:nth-child(3n+2) {
+      border-radius: 32px 18px 32px 18px;
+      border-color: rgba(244, 42, 65, 0.22);
+      background: linear-gradient(165deg, #ffffff 0%, #fff5f7 100%);
+    }
+    .home-card-btn:nth-child(3n+2)::before {
+      background: radial-gradient(circle at 30% 30%, rgba(244, 42, 65, 0.15), rgba(244, 42, 65, 0.02));
+    }
+    .home-card-btn:nth-child(3n) {
+      border-radius: 18px 32px 18px 32px;
+      border-color: rgba(0, 106, 78, 0.26);
+      background: linear-gradient(165deg, #ffffff 0%, #eef7f3 100%);
+    }
+    .home-card-btn:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 18px 34px rgba(0, 106, 78, 0.18);
+      border-color: var(--bd-green);
+    }
+    .home-card-btn:active {
+      transform: scale(0.97);
+    }
+    .card-ico-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px 14px 20px 14px;
+      box-shadow: 0 8px 16px rgba(0, 106, 78, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .home-card-btn:nth-child(even) .card-ico-box {
+      border-radius: 14px 20px 14px 18px;
+    }
+    .emblem-single-wrap {
+      padding: 6px 8px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0, 106, 78, 0.14);
+      box-shadow: 0 6px 14px rgba(15, 36, 29, 0.08);
+    }
+
+    .lock-clock-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 22px;
+      padding: 10px 14px;
+      margin: 8px auto 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+    .lock-time-main {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    }
+    .lock-meta-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .lock-date-chip {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .lock-day-chip {
+      background: var(--bd-red);
+      color: #ffffff;
+      padding: 2px 10px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(244, 42, 65, 0.35);
+    }
+
+    .hero-stats-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      position: relative;
+      z-index: 2;
+      margin-top: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hero-stats-grid::-webkit-scrollbar { display: none; }
+    .hero-stat-pill {
+      flex: 1 1 0;
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 6px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1px;
+      backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+    .hero-stat-pill.due {
+      background: rgba(244, 42, 65, 0.28);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+    .hero-stat-lbl {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .hero-stat-val {
+      font-size: 12.5px;
+      color: #ffffff;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    /* Plain typography for lock clock (no box/shape/background) */
+    .lock-clock-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 4px 0 !important;
+      margin: 6px auto 16px !important;
+      box-shadow: none !important;
+    }
+    .lock-date-chip, .lock-day-chip {
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+    .lock-day-chip {
+      color: #ffd6dc !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared SVG Icon Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+    </symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    </symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </symbol>
+    <symbol id="i-broadcast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </symbol>
+    <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+    </symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+    </symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+    </symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </symbol>
+    <symbol id="i-minar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 20h18"/><path d="M5 20v-6l3-3v9"/><path d="M19 20v-6l-3-3v9"/>
+      <path d="M9.5 20V7l2.5-3 2.5 3v13"/><circle cx="15.5" cy="6.5" r="2.2" fill="var(--bd-red)" stroke="none"/>
+    </symbol>
+    <symbol id="i-soudha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 20h20"/><path d="M5 20L11 4l2 16"/><path d="M9 20l4.5-11L17 20"/>
+      <path d="M13 20l4-7 3 7"/><path d="M17.5 20l2-4 2 4"/>
+    </symbol>
+  </svg>
+
+  <!-- Bangla PIN Pad Lock Screen (1486.png Design) -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-glass-card">
+      <div class="lock-flag-badge" aria-label="বাংলাদেশের কেন্দ্রীয় শহিদ মিনার">
+        <svg viewBox="0 0 120 90" width="68" height="52" aria-hidden="true">
+          <!-- Red Sun behind Shaheed Minar -->
+          <circle cx="60" cy="40" r="24" fill="#f42a41"/>
+          <!-- Base platform -->
+          <rect x="8" y="76" width="104" height="7" rx="2" fill="#006a4e"/>
+          <rect x="14" y="71" width="92" height="5" rx="1.5" fill="#004d38"/>
+          <!-- Outer left pillars -->
+          <rect x="20" y="38" width="5" height="33" fill="#ffffff" stroke="#004d38" stroke-width="1.2"/>
+          <rect x="28" y="33" width="5" height="38" fill="#ffffff" stroke="#004d38" stroke-width="1.2"/>
+          <rect x="18" y="31" width="17" height="4" rx="1" fill="#004d38"/>
+          <!-- Outer right pillars -->
+          <rect x="87" y="33" width="5" height="38" fill="#ffffff" stroke="#004d38" stroke-width="1.2"/>
+          <rect x="95" y="38" width="5" height="33" fill="#ffffff" stroke="#004d38" stroke-width="1.2"/>
+          <rect x="85" y="31" width="17" height="4" rx="1" fill="#004d38"/>
+          <!-- Central tilted frame -->
+          <path d="M44 71 V20 L60 12 L76 20 V71" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M44 71 V20 L60 12 L76 20 V71" fill="none" stroke="#004d38" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- Central inner bars -->
+          <rect x="52" y="21" width="3.5" height="50" fill="#ffffff" stroke="#004d38" stroke-width="1"/>
+          <rect x="58.25" y="18" width="3.5" height="53" fill="#ffffff" stroke="#004d38" stroke-width="1"/>
+          <rect x="64.5" y="21" width="3.5" height="50" fill="#ffffff" stroke="#004d38" stroke-width="1"/>
+        </svg>
+      </div>
+      <h2 style="color:#ffffff; text-shadow:0 2px 14px rgba(0,0,0,0.35);">রেজাউল'স লার্নিং পয়েন্ট</h2>
+      <div id="lockClockLine" class="lock-clock-pill" aria-live="polite"></div>
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div class="pin-keypad" id="pinKeypad">
+        <button type="button" class="pin-key" data-digit="1"><span>১</span></button>
+        <button type="button" class="pin-key" data-digit="2"><span>২</span></button>
+        <button type="button" class="pin-key" data-digit="3"><span>৩</span></button>
+        <button type="button" class="pin-key" data-digit="4"><span>৪</span></button>
+        <button type="button" class="pin-key" data-digit="5"><span>৫</span></button>
+        <button type="button" class="pin-key" data-digit="6"><span>৬</span></button>
+        <button type="button" class="pin-key" data-digit="7"><span>৭</span></button>
+        <button type="button" class="pin-key" data-digit="8"><span>৮</span></button>
+        <button type="button" class="pin-key" data-digit="9"><span>৯</span></button>
+        <button type="button" class="pin-key key-action" data-action="clear"><span>মুছুন</span></button>
+        <button type="button" class="pin-key" data-digit="0"><span>০</span></button>
+        <button type="button" class="pin-key key-action" data-action="back" aria-label="Backspace">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lock-error-msg" id="lockErrorMsg"></div>
+    </div>
+  </div>
+
+  <!-- Big "আস-সালামু আলাইকুম" Welcome Screen after Unlock -->
+  <div class="salam-screen" id="salamScreen">
+    <div class="salam-card">
+      <div class="lock-emblem" style="margin-bottom:10px;"><span class="flag-icon" aria-label="বাংলাদেশের পতাকা"></span></div>
+      <h1 class="salam-title">আস-সালামু আলাইকুম</h1>
+      <p class="salam-sub">রেজাউল'স লার্নিং পয়েন্টে আপনাকে স্বাগতম</p>
+      <button type="button" class="salam-btn" id="enterAppBtn">
+        <svg class="ico"><use href="#i-home"/></svg>
+        অ্যাপে প্রবেশ করুন
+      </button>
+    </div>
+  </div>
+
+  <!-- Topbar with Iconic Home Button -->
+  <header class="topbar">
+    <div class="brand-row">
+      <button type="button" class="iconic-home-btn" data-goto="dashboard" title="হোম পেজ" aria-label="হোম পেজ">
+        <svg class="ico ico-lg"><use href="#i-home"/></svg>
+      </button>
+      <div class="page-title" id="pageTitle">রেজাউল'স লার্নিং পয়েন্ট</div>
+    </div>
+    <div id="topbarNextBatch" style="display:none; align-items:center; gap:6px; background:var(--bd-green-soft); border:1px solid var(--bd-green); color:var(--bd-green-dark); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap;">
+      <svg class="ico" style="width:14px;height:14px;"><use href="#i-clock"/></svg>
+      <span id="topbarNextBatchText"></span>
+    </div>
+    <button type="button" class="btn btn-outline btn-sm" id="lockNowBtn" title="লক করুন">
+      <svg class="ico"><use href="#i-lock"/></svg>
+      লক
+    </button>
+  </header>
+
+  <main class="content">
+    <!-- 1. HOME -->
+    <section class="section active" id="sec-dashboard">
+      <div class="hero-banner">
+        <div class="hero-pill">
+          <svg class="ico"><use href="#i-shield"/></svg>
+          স্মার্ট কোচিং ম্যানেজমেন্ট • অফলাইন
+        </div>
+        <div class="hero-title">রেজাউল'স লার্নিং পয়েন্ট</div>
+        <div class="hero-sub" id="homeSummarySub">রোল প্রোফাইল, হাজিরা, বেতন ও ৭ দিনের ক্লাস রুটিন</div>
+        <div class="hero-stats-grid" id="homeHeroStats" aria-label="সারসংক্ষেপ">
+          <div class="hero-stat-pill"><span class="hero-stat-lbl">মোট শিক্ষার্থী</span><strong class="hero-stat-val" id="heroTotalStudents">০ জন</strong></div>
+          <div class="hero-stat-pill"><span class="hero-stat-lbl">মোট উপস্থিত</span><strong class="hero-stat-val" id="heroTotalPresent">০ জন</strong></div>
+          <div class="hero-stat-pill"><span class="hero-stat-lbl">মোট বেতন</span><strong class="hero-stat-val" id="heroTotalFees">৳০</strong></div>
+          <div class="hero-stat-pill due"><span class="hero-stat-lbl">মোট বকেয়া</span><strong class="hero-stat-val" id="heroTotalDue">৳০</strong></div>
+        </div>
+
+      </div>
+      <div class="home-grid" id="homeGrid"></div>
+    </section>
+
+    <!-- 2. ROUTINE -->
+    <section class="section" id="sec-routine">
+      <button type="button" class="back-home-btn" data-goto="dashboard">
+        <svg class="ico"><use href="#i-home"/></svg>
+        হোমে ফিরুন <span class="btn-emblem-trio" aria-hidden="true"><span class="bd-wave-flag bd-wave-flag-sm"></span><span class="emblem-minar"><svg class="ico"><use href="#i-minar"/></svg></span><span class="emblem-soudha"><svg class="ico"><use href="#i-soudha"/></svg></span></span>
+      </button>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><svg class="ico"><use href="#i-calendar"/></svg>নতুন ক্লাস রুটিন যুক্ত করুন (৭ দিন)</h2>
+        </div>
+        <form id="routineForm">
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>বার সিলেক্ট করুন (একাধিক বার) *</label>
+              <div id="rtDaysBox" style="display:flex; gap:8px; flex-wrap:wrap; padding:8px 10px; border:1px solid #c2d8ce; border-radius:12px; background:#f8fcfa;">
+                <label style="display:inline-flex; align-items:center; gap:5px; font-weight:600; cursor:pointer;"><input type="checkbox" class="rt-day-cb" value="শনিবার" checked /> শনিবার</label>
+                <label style="display:inline-flex; align-items:center; gap:5px; font-weight:600; cursor:pointer;"><input type="checkbox" class="rt-day-cb" value="রবিবার" /> রবিবার</label>
+                <label style="display:inline-flex; align-items:center; gap:5px; font-weight:600; cursor:pointer;"><input type="checkbox" class="rt-day-cb" value="সোমবার" /> সোমবার</label>
+                <label style="display:inline-flex; align-items:center; gap:5px; font-weight:600; cursor:pointer;"><input type="checkbox" class="rt-day-cb" value="মঙ্গলবার" /> মঙ্গলবার</label>
+                <label style="display:inline-flex; align-items:center; gap:5px; font-weight:600; cursor:pointer;"><input type="checkbox" class="rt-day-cb" value="বুধবার" /> বুধবার</label>
+                <label style="display:inline-flex; align-items:center; gap:5px; font-weight:600; cursor:pointer;"><input type="checkbox" class="rt-day-cb" value="বৃহস্পতিবার" /> বৃহস্পতিবার</label>
+                <label style="display:inline-flex; align-items:center; gap:5px; font-weight:600; cursor:pointer;"><input type="checkbox" class="rt-day-cb" value="শুক্রবার" /> শুক্রবার</label>
+              </div>
+            </div>
+            <div class="form-group"><label for="rtBatch">ব্যাচ *</label><select id="rtBatch" required></select></div>
+            <div class="form-group"><label for="rtTime">সময় *</label><input type="text" id="rtTime" required placeholder="সকাল ৮:০০ - ৯:৩০" /></div>
+            <div class="form-group"><label for="rtSubject">বিষয় *</label><input type="text" id="rtSubject" required placeholder="গণিত / ইংরেজি" /></div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn btn-primary"><svg class="ico"><use href="#i-save"/></svg>রুটিন সেভ করুন</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><svg class="ico"><use href="#i-clock"/></svg>সাপ্তাহিক ক্লাস রুটিন</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.print()"><svg class="ico"><use href="#i-print"/></svg>প্রিন্ট</button>
+          </div>
+        </div>
+        <div class="day-tabs" id="routineDayTabs"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>বার</th><th>সময়</th><th>ব্যাচ</th><th>বিষয়</th><th>মুছুন</th></tr></thead>
+            <tbody id="routineTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-book"/></svg>নতুন ব্যাচ যুক্ত করুন</h2></div>
+        <form id="batchForm" class="form-grid">
+          <div class="form-group"><label>ব্যাচের নাম *</label><input type="text" id="batchNameInput" required placeholder="যেমন: যমুনা" /></div>
+          <div class="form-group"><label>ক্লাসের সময় *</label><input type="text" id="batchTimeInput" required placeholder="সকাল ৮:০০ - ৯:৩০" /></div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary"><svg class="ico"><use href="#i-save"/></svg>ব্যাচ যুক্ত করুন</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-book"/></svg>ব্যাচ তালিকা</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>নং</th><th>ব্যাচ</th><th>সময়</th><th>শিক্ষার্থী</th><th>মুছুন</th></tr></thead>
+            <tbody id="batchesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STUDENTS -->
+    <section class="section" id="sec-students">
+      <button type="button" class="back-home-btn" data-goto="dashboard">
+        <svg class="ico"><use href="#i-home"/></svg>
+        হোমে ফিরুন <span class="btn-emblem-trio" aria-hidden="true"><span class="bd-wave-flag bd-wave-flag-sm"></span><span class="emblem-minar"><svg class="ico"><use href="#i-minar"/></svg></span><span class="emblem-soudha"><svg class="ico"><use href="#i-soudha"/></svg></span></span>
+      </button>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-users"/></svg>নতুন শিক্ষার্থী ভর্তি</h2></div>
+        <form id="studentForm">
+          <div class="form-grid">
+            <div class="form-group"><label>ব্যাচ *</label><select id="stBatch" required></select></div>
+            <div class="form-group"><label>রোল নং * (অটো)</label><input type="text" id="stRoll" required placeholder="অটো তৈরি হবে" /></div>
+            <div class="form-group"><label>শিক্ষার্থীর নাম *</label><input type="text" id="stName" required placeholder="পূর্ণ নাম" /></div>
+            <div class="form-group">
+              <label>শ্রেণি *</label>
+              <select id="stClass" required>
+                <option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
+                <option value="৭ম শ্রেণি">৭ম শ্রেণি</option>
+                <option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+                <option value="৯ম শ্রেণি">৯ম শ্রেণি</option>
+                <option value="১০ম শ্রেণি" selected>১০ম শ্রেণি</option>
+                <option value="একাদশ শ্রেণি">একাদশ শ্রেণি</option>
+                <option value="দ্বাদশ শ্রেণি">দ্বাদশ শ্রেণি</option>
+              </select>
+            </div>
+            <div class="form-group"><label>ভর্তির তারিখ *</label><input type="date" id="stAdmissionDate" required /></div>
+            <div class="form-group"><label>অভিভাবকের মোবাইল *</label><input type="text" id="stPhone" required placeholder="01XXXXXXXXX" /></div>
+            <div class="form-group"><label>মাসিক ফি (৳) *</label><input type="number" id="stFee" required placeholder="600" /></div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn btn-primary"><svg class="ico"><use href="#i-save"/></svg>শিক্ষার্থী সেভ করুন</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><svg class="ico"><use href="#i-user"/></svg>শিক্ষার্থী তালিকা</h2>
+          <input type="text" id="searchStudent" placeholder="নাম বা রোল খুঁজুন..." style="max-width:220px;" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>রোল</th><th>নাম</th><th>ব্যাচ</th><th>মোবাইল</th><th>ফি</th><th>অ্যাকশন</th></tr></thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    </section>
+
+    <!-- 5. ATTENDANCE -->
+    <section class="section" id="sec-attendance">
+      <button type="button" class="back-home-btn" data-goto="dashboard">
+        <svg class="ico"><use href="#i-home"/></svg>
+        হোমে ফিরুন <span class="btn-emblem-trio" aria-hidden="true"><span class="bd-wave-flag bd-wave-flag-sm"></span><span class="emblem-minar"><svg class="ico"><use href="#i-minar"/></svg></span><span class="emblem-soudha"><svg class="ico"><use href="#i-soudha"/></svg></span></span>
+      </button>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-check"/></svg>দৈনিক হাজিরা ও ৩+ দিন অনুপস্থিত SMS</h2></div>
+        <div class="form-grid">
+          <div class="form-group"><label>তারিখ</label><input type="date" id="attDate" /></div>
+          <div class="form-group"><label>ব্যাচ ফিল্টার</label><select id="attBatch"></select></div>
+          <div class="form-group" style="justify-content:flex-end; flex-direction:row; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="markHolidayBtn"><svg class="ico"><use href="#i-sun"/></svg>সবাইকে ছুটি</button>
+            <button type="button" class="btn btn-primary btn-sm" id="saveAttendanceBtn"><svg class="ico"><use href="#i-save"/></svg>হাজিরা সেভ</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead><tr><th>রোল</th><th>শিক্ষার্থীর নাম ও ব্যাচ</th><th>তারিখ ও বার</th><th>অনুপস্থিতি</th><th>উপস্থিত / অনুপস্থিত / ছুটি</th><th>SMS</th></tr></thead>
+            <tbody id="attendanceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><svg class="ico"><use href="#i-award"/></svg>মাসিক হাজিরার রিপোর্ট ও পুরষ্কার তালিকা</h2>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="month" id="attReportMonth" style="max-width:170px;" />
+            <button type="button" class="btn btn-primary btn-sm" id="genAttReportBtn">রিপোর্ট তৈরি</button>
+          </div>
+        </div>
+        <div id="attAwardBox" style="margin-bottom:14px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>রোল</th><th>নাম ও ব্যাচ</th><th>উপস্থিত</th><th>অনুপস্থিত</th><th>ছুটি</th><th>অবস্থা</th></tr></thead>
+            <tbody id="attReportTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><svg class="ico"><use href="#i-calendar"/></svg>মাসিক হাজিরা শীট (১ থেকে ৩১ তারিখ)</h2>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="month" id="attSheetMonth" style="max-width:165px;" />
+            <button type="button" class="btn btn-primary btn-sm" id="genAttSheetBtn">শীট দেখুন</button>
+            <button type="button" class="btn btn-red btn-sm" id="exportAttSheetOnlyPdfBtn"><svg class="ico"><use href="#i-print"/></svg>শুধু হাজিরা শীট PDF</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table style="font-size:12px;">
+            <thead id="attSheetHead"></thead>
+            <tbody id="attSheetBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:var(--muted); display:flex; gap:12px; flex-wrap:wrap;">
+          <span><strong style="color:var(--bd-green);">P</strong> = উপস্থিত (Present)</span>
+          <span><strong style="color:var(--bd-red);">A</strong> = অনুপস্থিত (Absent)</span>
+          <span><strong style="color:#b45309;">H</strong> = ছুটি (Holiday/Leave)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FEES -->
+    <section class="section" id="sec-fees">
+      <button type="button" class="back-home-btn" data-goto="dashboard">
+        <svg class="ico"><use href="#i-home"/></svg>
+        হোমে ফিরুন <span class="btn-emblem-trio" aria-hidden="true"><span class="bd-wave-flag bd-wave-flag-sm"></span><span class="emblem-minar"><svg class="ico"><use href="#i-minar"/></svg></span><span class="emblem-soudha"><svg class="ico"><use href="#i-soudha"/></svg></span></span>
+      </button>
+      <div class="kpi-grid">
+        <div class="kpi-box green"><div>মোট আদায়</div><div class="kpi-val" id="kpiTotalPaid">৳০</div></div>
+        <div class="kpi-box red"><div>মোট শিক্ষার্থী</div><div class="kpi-val" id="kpiTotalStudents">০ জন</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-wallet"/></svg>বেতন গ্রহণ ও রসিদ</h2></div>
+        <form id="feeForm" class="form-grid">
+          <div class="form-group"><label>শিক্ষার্থী *</label><select id="feeStudent" required></select></div>
+          <div class="form-group"><label>মাস *</label><input type="text" id="feeMonth" required value="ডিসেম্বর ২০২৬" /></div>
+          <div class="form-group"><label>পরিমাণ (৳) *</label><input type="number" id="feeAmount" required placeholder="600" /></div>
+          <div class="form-group"><label>মাধ্যম</label><select id="feeMethod"><option>নগদ</option><option>বিকাশ</option><option>নগদ (মোবাইল ব্যাংকিং)</option><option>রকেট</option></select></div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary"><svg class="ico"><use href="#i-save"/></svg>রসিদ সেভ করুন</button>
+          </div>
+        </form>
+      </div>
+      <div class="card" id="dueListCard">
+        <div class="due-card-head-soft">
+          <h2 class="card-title" style="color:#a61b2d;">
+            <svg class="ico"><use href="#i-clock"/></svg>
+            বকেয়া তালিকা (ড্রপ-ডাউনে মাস সিলেক্ট)
+          </h2>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="badge badge-red" id="dueCountBadge">0 জন</span>
+            <button type="button" class="btn btn-primary btn-sm" id="sendAllPaidSmsBtn">
+              <svg class="ico"><use href="#i-check"/></svg>
+              পরিশোধকারীদের SMS
+            </button>
+            <button type="button" class="btn btn-red btn-sm" id="sendAllDueSmsBtn">
+              <svg class="ico"><use href="#i-broadcast"/></svg>
+              অপরিশোধকারীদের SMS
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>শিক্ষার্থী</th>
+                <th>বকেয়া মাস ড্রপ-ডাউন</th>
+                <th>বকেয়া টাকা</th>
+                <th>জমা দিন / SMS</th>
+              </tr>
+            </thead>
+            <tbody id="dueTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-wallet"/></svg>ফি আদায়ের ইতিহাস</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>রসিদ</th><th>শিক্ষার্থী</th><th>মাস</th><th>টাকা</th><th>মাধ্যম</th><th>SMS / মুছুন</th></tr></thead>
+            <tbody id="feesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="monthlyReportCard">
+        <div class="card-header">
+          <h2 class="card-title"><svg class="ico"><use href="#i-calendar"/></svg>মাসিক রিপোর্ট (SMS সহ)</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="mrMonthInput" value="ডিসেম্বর ২০২৬" style="max-width:150px;" />
+            <button type="button" class="btn btn-primary btn-sm" id="genMonthlyReportBtn">রিপোর্ট তৈরি</button>
+            <button type="button" class="btn btn-outline btn-sm" id="sendMonthlyReportSmsBtn">
+              <svg class="ico"><use href="#i-sms"/></svg>
+              মাসিক রিপোর্ট SMS
+            </button>
+          </div>
+        </div>
+        <div class="sms-preview-box" style="margin-top:0;">
+          <div class="sms-preview-head">
+            <span id="mrSummaryLabel">মাস: ডিসেম্বর ২০২৬</span>
+            <span class="badge badge-green">প্রস্তুত সারসংক্ষেপ</span>
+          </div>
+          <div class="sms-preview-text" id="mrPreviewText"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 7. EXAMS -->
+    <section class="section" id="sec-exams">
+      <button type="button" class="back-home-btn" data-goto="dashboard">
+        <svg class="ico"><use href="#i-home"/></svg>
+        হোমে ফিরুন <span class="btn-emblem-trio" aria-hidden="true"><span class="bd-wave-flag bd-wave-flag-sm"></span><span class="emblem-minar"><svg class="ico"><use href="#i-minar"/></svg></span><span class="emblem-soudha"><svg class="ico"><use href="#i-soudha"/></svg></span></span>
+      </button>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-award"/></svg>পরীক্ষার নম্বর ও কাস্টম সময়সূচি</h2></div>
+        <form id="examForm">
+          <div class="form-grid">
+            <div class="form-group"><label>শিক্ষার্থী *</label><select id="exStudent" required></select></div>
+            <div class="form-group"><label>পরীক্ষার নাম *</label><input type="text" id="exTitle" required placeholder="মাসিক পরীক্ষা" /></div>
+            <div class="form-group"><label>বিষয় *</label><input type="text" id="exSubject" required placeholder="গণিত" /></div>
+            <div class="form-group"><label>প্রাপ্ত নম্বর *</label><input type="number" id="exObtained" required min="0" /></div>
+            <div class="form-group"><label>পূর্ণমান *</label><input type="number" id="exFull" required value="50" min="1" /></div>
+            <div class="form-group"><label>পরীক্ষার তারিখ (কাস্টম)</label><input type="date" id="exDate" /></div>
+            <div class="form-group">
+              <label for="exCustomTime">পরীক্ষার সময় (কাস্টম)</label>
+              <input type="text" id="exCustomTime" value="সকাল ১০:০০ - ১১:৩০" placeholder="যেমন: বিকাল ২:৩০ - ৪:০০" />
+              <div class="preset-chips" id="examTimeChips">
+                <button type="button" class="chip-btn" data-time="সকাল ৮:৩০ - ১০:০০">৮:৩০ - ১০:০০</button>
+                <button type="button" class="chip-btn" data-time="সকাল ১০:০০ - ১১:৩০">১০:০০ - ১১:৩০</button>
+                <button type="button" class="chip-btn" data-time="বিকাল ২:৩০ - ৪:০০">২:৩০ - ৪:০০</button>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary"><svg class="ico"><use href="#i-save"/></svg>ফলাফল সেভ</button>
+            <button type="button" class="btn btn-outline" id="sendExamNoticeBtn"><svg class="ico"><use href="#i-sms"/></svg>কাস্টম সময়সহ নোটিশ SMS</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-award"/></svg>ফলাফল ও মেধাক্রম</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>র‍্যাংক</th><th>শিক্ষার্থী</th><th>পরীক্ষা ও বিষয়</th><th>তারিখ ও সময়</th><th>নম্বর</th><th>গ্রেড</th><th>SMS / মুছুন</th></tr></thead>
+            <tbody id="examsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><svg class="ico"><use href="#i-award"/></svg>সবার একসাথে রেজাল্ট রিপোর্ট</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="genAllResultReportBtn">রিপোর্ট তৈরি</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.print()"><svg class="ico"><use href="#i-print"/></svg>প্রিন্ট</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>অবস্থান</th><th>রোল</th><th>শিক্ষার্থী</th><th>ব্যাচ</th><th>মোট পরীক্ষা</th><th>মোট নম্বর</th><th>গড় %</th></tr></thead>
+            <tbody id="allResultReportBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PROFILE -->
+    <section class="section" id="sec-profile">
+      <button type="button" class="back-home-btn" data-goto="dashboard">
+        <svg class="ico"><use href="#i-home"/></svg>
+        হোমে ফিরুন <span class="btn-emblem-trio" aria-hidden="true"><span class="bd-wave-flag bd-wave-flag-sm"></span><span class="emblem-minar"><svg class="ico"><use href="#i-minar"/></svg></span><span class="emblem-soudha"><svg class="ico"><use href="#i-soudha"/></svg></span></span>
+      </button>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-user"/></svg>রোল দিয়ে প্রোফাইল দেখুন</h2></div>
+        <form id="profileLookupForm" style="display:flex; gap:8px;">
+          <input type="text" id="profileRollInput" placeholder="রোল নং (যেমন: 101)" required />
+          <button type="submit" class="btn btn-primary"><svg class="ico"><use href="#i-search"/></svg>দেখুন</button>
+        </form>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label for="profileReportMonth" style="margin:0;">রিপোর্টের মাস:</label>
+          <select id="profileReportMonth" style="max-width:140px;">
+            <option value="ALL">সব মাস</option>
+            <option value="জানুয়ারি">জানুয়ারি</option>
+            <option value="ফেব্রুয়ারি">ফেব্রুয়ারি</option>
+            <option value="মার্চ">মার্চ</option>
+            <option value="এপ্রিল">এপ্রিল</option>
+            <option value="মে">মে</option>
+            <option value="জুন">জুন</option>
+            <option value="জুলাই">জুলাই</option>
+            <option value="আগস্ট">আগস্ট</option>
+            <option value="সেপ্টেম্বর">সেপ্টেম্বর</option>
+            <option value="অক্টোবর">অক্টোবর</option>
+            <option value="নভেম্বর">নভেম্বর</option>
+            <option value="ডিসেম্বর" selected>ডিসেম্বর</option>
+          </select>
+          <select id="profileReportYear" style="max-width:100px;">
+            <option value="২০২৫">২০২৫</option>
+            <option value="২০২৬" selected>২০২৬</option>
+            <option value="২০২৭">২০২৭</option>
+            <option value="২০২৮">২০২৮</option>
+            <option value="২০২৯">২০২৯</option>
+            <option value="২০৩০">২০৩০</option>
+            <option value="২০৩১">২০৩১</option>
+            <option value="২০৩২">২০৩২</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="genProfileFullReportBtn">
+            <svg class="ico"><use href="#i-award"/></svg>
+            মাস অনুযায়ী রিপোর্ট তৈরি
+          </button>
+          <button type="button" class="btn btn-red btn-sm" id="sendProfileMonthSmsBtn">
+            <svg class="ico"><use href="#i-sms"/></svg>
+            রিপোর্ট SMS পাঠান
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">
+            <svg class="ico"><use href="#i-print"/></svg>
+            প্রিন্ট
+          </button>
+        </div>
+      </div>
+      <div id="profileContainer"></div>
+      <div id="profileFullReportBox" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- 9. SMS -->
+    <section class="section" id="sec-sms">
+      <button type="button" class="back-home-btn" data-goto="dashboard">
+        <svg class="ico"><use href="#i-home"/></svg>
+        হোমে ফিরুন <span class="btn-emblem-trio" aria-hidden="true"><span class="bd-wave-flag bd-wave-flag-sm"></span><span class="emblem-minar"><svg class="ico"><use href="#i-minar"/></svg></span><span class="emblem-soudha"><svg class="ico"><use href="#i-soudha"/></svg></span></span>
+      </button>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><svg class="ico"><use href="#i-sms"/></svg>অভিভাবক SMS কেন্দ্র ও প্রিভিউ</h2>
+          <span class="badge badge-green" id="smsAudienceBadge">একক শিক্ষার্থী</span>
+        </div>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="form-group">
+            <label for="smsAudienceMode">প্রাপক মোড</label>
+            <select id="smsAudienceMode">
+              <option value="single">একক শিক্ষার্থী</option>
+              <option value="batch">নির্দিষ্ট ব্যাচের সকল শিক্ষার্থী</option>
+              <option value="all">সকল শিক্ষার্থী (একসাথে)</option>
+              <option value="paid">শুধু পরিশোধকারীরা (একসাথে)</option>
+              <option value="unpaid">শুধু অপরিশোধকারীরা (একসাথে)</option>
+            </select>
+          </div>
+          <div class="form-group" id="smsSingleGroup">
+            <label for="smsStudentSelect">শিক্ষার্থী</label>
+            <select id="smsStudentSelect"></select>
+          </div>
+          <div class="form-group" id="smsBatchGroup" style="display:none;">
+            <label for="smsBatchSelect">ব্যাচ নির্বাচন</label>
+            <select id="smsBatchSelect"></select>
+          </div>
+          <div class="form-group">
+            <label for="smsTemplateType">এসএমএসের ধরন</label>
+            <select id="smsTemplateType">
+              <option value="due">বকেয়া বেতন</option>
+              <option value="paid">বেতন পরিশোধ ধন্যবাদ</option>
+              <option value="absent3">৩+ দিন অনুপস্থিত</option>
+              <option value="exam">পরীক্ষার নোটিশ</option>
+              <option value="result">পরীক্ষার ফলাফল</option>
+              <option value="custom">কাস্টম বার্তা</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="smsMessageBox">বার্তা</label>
+          <textarea id="smsMessageBox" rows="5" placeholder="আস-সালামু আলাইকুম। "></textarea>
+        </div>
+        <div class="sms-preview-box">
+          <div class="sms-preview-head">
+            <span id="smsPreviewTarget">প্রাপক: -</span>
+            <span class="badge badge-green">SMS প্রিভিউ</span>
+          </div>
+          <div class="sms-preview-text" id="smsPreviewText"></div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="sendSmsBtn"><svg class="ico"><use href="#i-send"/></svg>SMS অ্যাপে পাঠান</button>
+          <button type="button" class="btn btn-red" id="sendAllSmsBtn"><svg class="ico"><use href="#i-broadcast"/></svg>সকলকে একসাথে SMS</button>
+          <button type="button" class="btn btn-outline" id="copySmsBtn"><svg class="ico"><use href="#i-copy"/></svg>প্রিভিউ কপি</button>
+          <button type="button" class="btn btn-outline" id="copyNumbersBtn"><svg class="ico"><use href="#i-users"/></svg>নম্বরগুলো কপি</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9.5. PDF CENTER -->
+    <section class="section" id="sec-pdf">
+      <button type="button" class="back-home-btn" data-goto="dashboard">
+        <svg class="ico"><use href="#i-home"/></svg>
+        হোমে ফিরুন <span class="btn-emblem-trio" aria-hidden="true"><span class="bd-wave-flag bd-wave-flag-sm"></span><span class="emblem-minar"><svg class="ico"><use href="#i-minar"/></svg></span><span class="emblem-soudha"><svg class="ico"><use href="#i-soudha"/></svg></span></span>
+      </button>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><svg class="ico"><use href="#i-download"/></svg>পিডিএফ (PDF) ডাউনলোড কেন্দ্র</h2>
+        </div>
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="form-group">
+            <label for="pdfCenterFolderInput">ফোনে সেভ করার ফোল্ডার নাম</label>
+            <input type="text" id="pdfCenterFolderInput" value="RejaulsLearningPoint" placeholder="যেমন: RejaulsLearningPoint" />
+          </div>
+          <div class="form-group">
+            <label for="pdfStudentSelect">শিক্ষার্থী সিলেক্ট করুন (একক PDF-এর জন্য)</label>
+            <select id="pdfStudentSelect"></select>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px;">
+          <button type="button" class="btn btn-primary" id="exportRoutinePdfBtn"><svg class="ico"><use href="#i-calendar"/></svg>সাপ্তাহিক রুটিন PDF</button>
+          <button type="button" class="btn btn-primary" id="exportProfilePdfBtn"><svg class="ico"><use href="#i-user"/></svg>শিক্ষার্থীর প্রোফাইল PDF</button>
+          <button type="button" class="btn btn-primary" id="exportAttPdfBtn"><svg class="ico"><use href="#i-check"/></svg>মাসিক হাজিরা PDF</button>
+          <button type="button" class="btn btn-primary" id="exportFeesPdfBtn"><svg class="ico"><use href="#i-wallet"/></svg>মাসিক বেতন রিপোর্ট PDF</button>
+          <button type="button" class="btn btn-primary" id="exportExamsPdfBtn"><svg class="ico"><use href="#i-award"/></svg>পরীক্ষার ফলাফল PDF</button>
+          <button type="button" class="btn btn-red" id="exportAllPdfBtn"><svg class="ico"><use href="#i-print"/></svg>সব কিছু একসাথে PDF</button>
+          <button type="button" class="btn btn-outline" id="pdfCenterBackupBtn"><svg class="ico"><use href="#i-download"/></svg>ব্যাকআপ ডাউনলোড</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. BACKUP & PIN -->
+    <section class="section" id="sec-backup">
+      <button type="button" class="back-home-btn" data-goto="dashboard">
+        <svg class="ico"><use href="#i-home"/></svg>
+        হোমে ফিরুন <span class="btn-emblem-trio" aria-hidden="true"><span class="bd-wave-flag bd-wave-flag-sm"></span><span class="emblem-minar"><svg class="ico"><use href="#i-minar"/></svg></span><span class="emblem-soudha"><svg class="ico"><use href="#i-soudha"/></svg></span></span>
+      </button>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><svg class="ico"><use href="#i-clock"/></svg>হোম বাটন আগে-পরে সাজান</h2>
+          <button type="button" class="btn btn-red btn-sm" id="resetOrderBtn"><svg class="ico"><use href="#i-reset"/></svg>ডিফল্ট ক্রম</button>
+        </div>
+        <div class="order-list" id="homeOrderList"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-lock"/></svg>৪ ডিজিটের পিন পরিবর্তন</h2></div>
+        <form id="pinChangeForm" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="newPinInput" maxlength="4" pattern="[0-9]{4}" required placeholder="নতুন ৪ ডিজিট পিন" style="flex:1; min-width:180px;" />
+          <button type="submit" class="btn btn-primary"><svg class="ico"><use href="#i-save"/></svg>পিন সেভ করুন</button>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-download"/></svg>পিডিএফ কেন্দ্র</h2></div>
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">শিক্ষার্থী সিলেক্ট করে PDF তৈরি ও ব্যাকআপ ডাউনলোডের জন্য পিডিএফ কেন্দ্র খুলুন।</p>
+        <button type="button" class="btn btn-primary" data-goto="pdf"><svg class="ico"><use href="#i-download"/></svg>পিডিএফ কেন্দ্র খুলুন</button>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title"><svg class="ico"><use href="#i-shield"/></svg>অফলাইন JSON ব্যাকআপ, ফোল্ডার ও PDF</h2></div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label for="phoneSaveFolderInput">ফোনে সেভ করার ফোল্ডার নাম</label>
+            <input type="text" id="phoneSaveFolderInput" value="RejaulsLearningPoint" placeholder="যেমন: Download / RejaulsBackup" />
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="exportBackupFolderBtn"><svg class="ico"><use href="#i-download"/></svg>ফোল্ডার সিলেক্ট করে ব্যাকআপ সেভ</button>
+          <button type="button" class="btn btn-outline" id="exportBackupBtn"><svg class="ico"><use href="#i-download"/></svg>ব্যাকআপ ডাউনলোড</button>
+          <label class="btn btn-outline" style="cursor:pointer;"><svg class="ico"><use href="#i-upload"/></svg>রিস্টোর করুন<input type="file" id="importFileInput" accept=".json" style="display:none;" /></label>
+          <button type="button" class="btn btn-danger" id="resetAllBtn"><svg class="ico"><use href="#i-trash"/></svg>সব ডেটা রিসেট</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button type="button" class="bnav-btn active" data-goto="dashboard"><svg class="ico ico-lg"><use href="#i-home"/></svg>হোম</button>
+    <button type="button" class="bnav-btn" data-goto="attendance"><svg class="ico ico-lg"><use href="#i-check"/></svg>হাজিরা</button>
+    <button type="button" class="bnav-btn" data-goto="fees"><svg class="ico ico-lg"><use href="#i-wallet"/></svg>বেতন</button>
+    <button type="button" class="bnav-btn" data-goto="exams"><svg class="ico ico-lg"><use href="#i-award"/></svg>পরীক্ষা</button>
+    <button type="button" class="bnav-btn" data-goto="profile"><svg class="ico ico-lg"><use href="#i-user"/></svg>প্রোফাইল</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "rejauls_learning_point_v7_1";
+    const DAYS_BN = ["শনিবার", "রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার"];
+    const DEFAULT_ORDER = ["routine", "students", "attendance", "fees", "exams", "profile", "sms", "backup"];
+
+    /* Unicode bold signature block placed before রেজাউল'স লার্নিং পয়েন্ট in SMS */
+    const SMS_BRAND_PLAIN = "রেজাউল করিম(হৃদয়)\nরেজাউল'স লার্নিং পয়েন্ট";
+    const SMS_BRAND_HTML = "<strong>রেজাউল করিম(হৃদয়)</strong><br>রেজাউল'স লার্নিং পয়েন্ট";
+
+    const HOME_META = {
+      routine: { title: "ব্যাচ", sub: "ব্যাচ, সময় ও ৭ দিনের ক্লাস রুটিন", iconId: "i-calendar" },
+      students: { title: "শিক্ষার্থী ও অটো রোল", sub: "101, 201, 301 প্যাটার্নে ভর্তি", iconId: "i-users" },
+      attendance: { title: "হাজিরা ও ছুটি", sub: "দৈনিক হাজিরা ও ৩+ SMS", iconId: "i-check" },
+      fees: { title: "বেতন ও বকেয়া", sub: "ফি আদায়, রসিদ ও বকেয়া SMS", iconId: "i-wallet" },
+      batches: { title: "ব্যাচ ও সময়", sub: "ব্যাচের নাম ও ক্লাস টাইম", iconId: "i-book" },
+      exams: { title: "পরীক্ষা ও কাস্টম সময়", sub: "নম্বর, গ্রেড ও সময়সূচি SMS", iconId: "i-award" },
+      profile: { title: "শিক্ষার্থী প্রোফাইল", sub: "রোল দিয়ে সম্পূর্ণ হিস্টোরি", iconId: "i-user" },
+      sms: { title: "অভিভাবক ও গণ SMS", sub: "একক ও সকলকে একসাথে SMS", iconId: "i-broadcast" },
+      pdf: { title: "পিডিএফ (PDF) কেন্দ্র", sub: "সব রিপোর্ট এক জায়গা থেকে PDF", iconId: "i-download" },
+      backup: { title: "ব্যাকআপ ও পিন", sub: "JSON ব্যাকআপ, পিন ও ক্রম", iconId: "i-shield" }
+    };
+    const TAB_TITLES = {
+      dashboard: "রেজাউল'স লার্নিং পয়েন্ট", routine: "ব্যাচ", students: "শিক্ষার্থী ও অটো রোল",
+      batches: "ব্যাচ ও সময়", attendance: "দৈনিক হাজিরা", fees: "বেতন ও বকেয়া",
+      exams: "পরীক্ষা ও কাস্টম সময়", profile: "শিক্ষার্থী প্রোফাইল", sms: "অভিভাবক ও গণ SMS", pdf: "পিডিএফ (PDF) কেন্দ্র", backup: "ব্যাকআপ ও পিন"
+    };
+
+    const defaultState = {
+      password: "1234",
+      homeOrder: DEFAULT_ORDER.slice(),
+      batches: [
+        { name: "পদ্মা", time: "সকাল ৮:০০ - ৯:৩০" },
+        { name: "মেঘনা", time: "সকাল ১০:০০ - ১১:৩০" },
+        { name: "শাপলা", time: "বিকাল ৩:০০ - ৪:৩০" }
+      ],
+      students: [
+        { id: "s1", roll: "101", name: "রাকিবুল ইসলাম", batch: "পদ্মা", className: "১০ম শ্রেণি", phone: "01711000001", fee: 600 },
+        { id: "s2", roll: "201", name: "নুসরাত জাহান", batch: "মেঘনা", className: "৯ম শ্রেণি", phone: "01711000002", fee: 550 }
+      ],
+      attendance: {}, fees: [], exams: [],
+      routine: [
+        { id: "r1", day: "শনিবার", batch: "পদ্মা", time: "সকাল ৮:০০ - ৯:৩০", subject: "গণিত" },
+        { id: "r2", day: "রবিবার", batch: "মেঘনা", time: "সকাল ১০:০০ - ১১:৩০", subject: "ইংরেজি" }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const p = JSON.parse(raw);
+        const savedOrder = Array.isArray(p.homeOrder) ? p.homeOrder.filter(k => DEFAULT_ORDER.includes(k)) : [];
+        const order = savedOrder.length ? savedOrder.concat(DEFAULT_ORDER.filter(k => !savedOrder.includes(k))) : DEFAULT_ORDER.slice();
+        return {
+          password: p.password ? String(p.password) : "1234",
+          homeOrder: order,
+          batches: Array.isArray(p.batches) && p.batches.length ? p.batches : defaultState.batches,
+          students: Array.isArray(p.students) ? p.students : [],
+          attendance: p.attendance && typeof p.attendance === "object" ? p.attendance : {},
+          fees: Array.isArray(p.fees) ? p.fees : [],
+          exams: Array.isArray(p.exams) ? p.exams : [],
+          routine: Array.isArray(p.routine) ? p.routine : []
+        };
+      } catch (e) { return JSON.parse(JSON.stringify(defaultState)); }
+    }
+
+    let state = loadState();
+    let pinBuffer = "";
+    let activeRoutineDay = "সব দিন";
+    let tempAtt = {};
+    let toastTimer = null;
+
+    const AUTO_BACKUP_KEY = STORAGE_KEY + "_auto_backup";
+    function saveState() {
+      const jsonStr = JSON.stringify(state);
+      localStorage.setItem(STORAGE_KEY, jsonStr);
+      try {
+        localStorage.setItem(AUTO_BACKUP_KEY, JSON.stringify({ savedAt: new Date().toISOString(), data: state }));
+      } catch (e) {}
+      renderAll();
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+    function getBanglaDayName(isoDate) {
+      if (!isoDate) return "";
+      const parts = String(isoDate).split("-");
+      const d = parts.length === 3 ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])) : new Date(isoDate);
+      if (isNaN(d.getTime())) return "";
+      const days = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+      return days[d.getDay()];
+    }
+
+    function getNextAutoRoll(batchName) {
+      const bIdx = Math.max(0, state.batches.findIndex(b => b.name === batchName));
+      const base = (bIdx + 1) * 100;
+      const existing = state.students
+        .filter(s => s.batch === batchName)
+        .map(s => parseInt(s.roll, 10))
+        .filter(n => !isNaN(n) && n >= base && n < base + 100);
+      if (!existing.length) return String(base + 1);
+      return String(Math.max(...existing) + 1);
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    function withSalam(msg) {
+      const t = String(msg || "").trim();
+      if (!t) return "আস-সালামু আলাইকুম।";
+      return t.startsWith("আস-সালামু আলাইকুম") ? t : "আস-সালামু আলাইকুম। " + t;
+    }
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function renderSmsPreviewHtml(text) {
+      const safe = escapeHtml(text);
+      const target = escapeHtml(SMS_BRAND_PLAIN).replace(/\n/g, "\\n");
+      return safe
+        .replace(escapeHtml(SMS_BRAND_PLAIN), SMS_BRAND_HTML)
+        .replace(/\n/g, "<br>");
+    }
+    function cleanPhone(p) { return String(p || "").replace(/[^0-9+,]/g, ""); }
+    function openSms(phones, msg) {
+      const list = (Array.isArray(phones) ? phones : [phones]).map(cleanPhone).filter(Boolean);
+      if (!list.length) return showToast("মোবাইল নম্বর পাওয়া যায়নি");
+      const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
+      const delim = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "," : ";";
+      window.location.href = "sms:" + list.join(delim) + sep + "body=" + encodeURIComponent(withSalam(msg));
+    }
+    function getBatchTime(batchName) {
+      const b = state.batches.find(x => x.name === batchName);
+      return (b && b.time) || "নির্ধারিত সময়";
+    }
+    function getAbsentStreak(studentId, batchName, refDate) {
+      const dates = Object.keys(state.attendance)
+        .filter(k => k.endsWith("_" + batchName))
+        .map(k => k.slice(0, -(batchName.length + 1)))
+        .filter(d => !refDate || d <= refDate)
+        .sort().reverse();
+      let streak = 0;
+      for (const d of dates) {
+        const rec = state.attendance[d + "_" + batchName];
+        if (rec && rec._holiday) continue;
+        if (rec && rec[studentId] === "Absent") streak++;
+        else break;
+      }
+      return streak;
+    }
+    function getTargetStudents() {
+      const mode = document.getElementById("smsAudienceMode").value;
+      if (mode === "all") return state.students.slice();
+      if (mode === "paid") return state.students.filter(s => calcStudentMultiMonthDue(s, getStudentDueMonths(s)) === 0);
+      if (mode === "unpaid") return state.students.filter(s => calcStudentMultiMonthDue(s, getStudentDueMonths(s)) > 0);
+      if (mode === "batch") {
+        const b = document.getElementById("smsBatchSelect").value;
+        return state.students.filter(s => s.batch === b);
+      }
+      const st = state.students.find(s => s.id === document.getElementById("smsStudentSelect").value);
+      return st ? [st] : [];
+    }
+    function buildTemplateMessage(student, type, extra) {
+      const exTime = (extra && extra.examTime) || document.getElementById("exCustomTime").value.trim() || (student && getBatchTime(student.batch)) || "নির্ধারিত সময়";
+      const exDate = (extra && extra.examDate) || document.getElementById("exDate").value || "";
+      const datePart = exDate ? ` (${exDate})` : "";
+      if (!student) {
+        if (type === "exam") return `সম্মানিত অভিভাবক, সকল ব্যাচের "${(extra && extra.title) || "মাসিক পরীক্ষা"}"${datePart} সময়: ${exTime} অনুষ্ঠিত হবে।\n\n${SMS_BRAND_PLAIN}`;
+        return `সম্মানিত অভিভাবক, কোচিংয়ের জরুরি নোটিশ।\n\n${SMS_BRAND_PLAIN}`;
+      }
+      if (type === "due") {
+        const monthsStr = (extra && extra.monthsStr) || (extra && extra.month) || document.getElementById("feeMonth").value || "ডিসেম্বর ২০২৬";
+        const amountVal = (extra && extra.amount) || student.fee || 0;
+        return `সম্মানিত অভিভাবক, আপনার সন্তান ${student.name} (রোল: ${student.roll}, ব্যাচ: ${student.batch})-এর (${monthsStr}) কোচিং ফি ৳${amountVal} বকেয়া রয়েছে। অনুগ্রহ করে দ্রুত পরিশোধ করবেন।\n\n${SMS_BRAND_PLAIN}`;
+      }
+      if (type === "paid") {
+        const monthsStr = (extra && extra.monthsStr) || (extra && extra.month) || document.getElementById("feeMonth").value || "ডিসেম্বর ২০২৬";
+        const amountVal = (extra && extra.amount) || student.fee || 0;
+        return `সম্মানিত অভিভাবক, আপনার সন্তান ${student.name} (রোল: ${student.roll}, ব্যাচ: ${student.batch})-এর (${monthsStr}) কোচিং ফি ৳${amountVal} পরিশোধ করার জন্য আন্তরিক ধন্যবাদ।\n\n${SMS_BRAND_PLAIN}`;
+      }
+      if (type === "absent3") return `সম্মানিত অভিভাবক, আপনার সন্তান ${student.name} (রোল: ${student.roll}, ব্যাচ: ${student.batch} • ${getBatchTime(student.batch)}) একটানা ${(extra && extra.streak) || 4} দিন ধরে কোচিং ক্লাসে অনুপস্থিত রয়েছে। অনুগ্রহ করে যোগাযোগ করুন।\n\n${SMS_BRAND_PLAIN}`;
+      if (type === "exam") return `সম্মানিত অভিভাবক, ${student.batch} ব্যাচের "${(extra && extra.title) || "মাসিক পরীক্ষা"}"${datePart} সময়: ${exTime} অনুষ্ঠিত হবে। আপনার সন্তান ${student.name} (রোল: ${student.roll})-কে যথাসময়ে উপস্থিত রাখার অনুরোধ রইল।\n\n${SMS_BRAND_PLAIN}`;
+      if (type === "result") {
+        const ex = extra && extra.exam;
+        const rankText = ex && ex.rank ? `, মেধাক্রম: #${ex.rank}` : "";
+        return ex
+          ? `সম্মানিত অভিভাবক, ${student.name} (রোল: ${student.roll})-এর "${ex.title}" (${ex.subject})-এ প্রাপ্ত নম্বর ${ex.obtained}/${ex.full} (${ex.pct}%, গ্রেড: ${ex.grade}${rankText})।\n\n${SMS_BRAND_PLAIN}`
+          : `সম্মানিত অভিভাবক, ${student.name} (রোল: ${student.roll})-এর পরীক্ষার ফলাফল প্রকাশিত হয়েছে।\n\n${SMS_BRAND_PLAIN}`;
+      }
+      return `সম্মানিত অভিভাবক (${student.name}, রোল: ${student.roll}),\n\n${SMS_BRAND_PLAIN}`;
+    }
+    function openSmsCenterWith(studentId, type, extra) {
+      const st = state.students.find(s => s.id === studentId); if (!st) return;
+      document.getElementById("smsAudienceMode").value = "single";
+      toggleSmsAudienceUI();
+      document.getElementById("smsStudentSelect").value = st.id;
+      document.getElementById("smsTemplateType").value = type;
+      document.getElementById("smsMessageBox").value = withSalam(buildTemplateMessage(st, type, extra));
+      updateSmsPreview(); switchTab("sms");
+    }
+    function toggleSmsAudienceUI() {
+      const mode = document.getElementById("smsAudienceMode").value;
+      document.getElementById("smsSingleGroup").style.display = mode === "single" ? "" : "none";
+      document.getElementById("smsBatchGroup").style.display = mode === "batch" ? "" : "none";
+      document.getElementById("smsAudienceBadge").textContent =
+        mode === "all" ? `সকল শিক্ষার্থী (${state.students.length} জন)` :
+        mode === "paid" ? `শুধু পরিশোধকারীরা (${getTargetStudents().length} জন)` :
+        mode === "unpaid" ? `শুধু অপরিশোধকারীরা (${getTargetStudents().length} জন)` :
+        mode === "batch" ? `ব্যাচ: ${document.getElementById("smsBatchSelect").value || "-"}` : "একক শিক্ষার্থী";
+    }
+    function updateSmsPreview() {
+      toggleSmsAudienceUI();
+      const targets = getTargetStudents();
+      const mode = document.getElementById("smsAudienceMode").value;
+      const first = targets[0] || null;
+      document.getElementById("smsPreviewTarget").textContent =
+        mode === "single"
+          ? (first ? `প্রাপক: ${first.name} (রোল: ${first.roll}) • ${first.phone}` : "প্রাপক: -")
+          : `মোট প্রাপক: ${targets.length} জন অভিভাবক`;
+      document.getElementById("smsPreviewText").innerHTML = renderSmsPreviewHtml(withSalam(document.getElementById("smsMessageBox").value));
+    }
+
+    function getCardEmblemHtml(idx) {
+      const mod = idx % 3;
+      if (mod === 0) {
+        return `<span class="emblem-single-wrap" title="বাংলাদেশের জাতীয় পতাকা"><span class="bd-flag-poled"><span class="bd-steel-pole"></span><span class="bd-wave-flag bd-wave-flag-lg"></span></span></span>`;
+      }
+      if (mod === 1) {
+        return `<span class="emblem-single-wrap" title="কেন্দ্রীয় শহিদ মিনার"><svg class="emblem-big-svg" viewBox="0 0 120 90"><circle cx="60" cy="40" r="24" fill="#f42a41"/><rect x="8" y="76" width="104" height="7" rx="2" fill="#006a4e"/><rect x="20" y="38" width="5" height="38" fill="#ffffff" stroke="#004d38" stroke-width="2"/><rect x="28" y="33" width="5" height="43" fill="#ffffff" stroke="#004d38" stroke-width="2"/><rect x="87" y="33" width="5" height="43" fill="#ffffff" stroke="#004d38" stroke-width="2"/><rect x="95" y="38" width="5" height="38" fill="#ffffff" stroke="#004d38" stroke-width="2"/><path d="M44 76 V20 L60 12 L76 20 V76" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/><path d="M44 76 V20 L60 12 L76 20 V76" fill="none" stroke="#004d38" stroke-width="2" stroke-linejoin="round"/><rect x="52" y="21" width="3.5" height="55" fill="#004d38"/><rect x="58.25" y="18" width="3.5" height="58" fill="#004d38"/><rect x="64.5" y="21" width="3.5" height="55" fill="#004d38"/></svg></span>`;
+      }
+      return `<span class="emblem-single-wrap" title="জাতীয় স্মৃতিসৌধ"><svg class="emblem-big-svg" viewBox="0 0 120 90"><path d="M10 80 H110" stroke="#006a4e" stroke-width="6" stroke-linecap="round"/><path d="M60 10 L36 80 H84 Z" fill="#006a4e" opacity="0.22"/><path d="M60 10 L46 80 H74 Z" fill="none" stroke="#004d38" stroke-width="4" stroke-linejoin="round"/><path d="M60 22 L38 80 H82 Z" fill="none" stroke="#006a4e" stroke-width="3.2" stroke-linejoin="round"/><path d="M60 36 L28 80 H92 Z" fill="none" stroke="#f42a41" stroke-width="3" stroke-linejoin="round"/><path d="M60 50 L18 80 H102 Z" fill="none" stroke="#004d38" stroke-width="2.6" stroke-linejoin="round"/></svg></span>`;
+    }
+
+    function renderHomeGrid() {
+      const grid = document.getElementById("homeGrid"); grid.innerHTML = "";
+      state.homeOrder.forEach((key, idx) => {
+        const meta = HOME_META[key]; if (!meta) return;
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "home-card-btn";
+        btn.innerHTML = `<div class="home-card-top"><div class="card-ico-box"><svg class="ico ico-lg"><use href="#${meta.iconId}"/></svg></div>${getCardEmblemHtml(idx)}</div><span class="home-card-title">${meta.title}</span><span class="home-card-sub">${meta.sub}</span>`;
+        btn.addEventListener("click", () => switchTab(key));
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderHomeOrderManager() {
+      const list = document.getElementById("homeOrderList"); list.innerHTML = "";
+      state.homeOrder.forEach((key, idx) => {
+        const meta = HOME_META[key]; if (!meta) return;
+        const row = document.createElement("div"); row.className = "order-item";
+        row.innerHTML = `<div class="order-item-left"><span class="order-num">${idx + 1}</span><svg class="ico"><use href="#${meta.iconId}"/></svg><span>${meta.title}</span></div>`;
+        const acts = document.createElement("div"); acts.className = "order-actions";
+        const up = document.createElement("button"); up.type = "button"; up.className = "btn btn-outline btn-sm"; up.innerHTML = `<svg class="ico"><use href="#i-up"/></svg>আগে`; up.disabled = idx === 0;
+        up.onclick = () => { const a = state.homeOrder.slice(); [a[idx-1], a[idx]] = [a[idx], a[idx-1]]; state.homeOrder = a; saveState(); };
+        const dn = document.createElement("button"); dn.type = "button"; dn.className = "btn btn-outline btn-sm"; dn.innerHTML = `<svg class="ico"><use href="#i-down"/></svg>পরে`; dn.disabled = idx === state.homeOrder.length - 1;
+        dn.onclick = () => { const a = state.homeOrder.slice(); [a[idx], a[idx+1]] = [a[idx+1], a[idx]]; state.homeOrder = a; saveState(); };
+        acts.append(up, dn); row.appendChild(acts); list.appendChild(row);
+      });
+    }
+
+    document.getElementById("resetOrderBtn").addEventListener("click", () => {
+      state.homeOrder = DEFAULT_ORDER.slice(); saveState(); showToast("বাটনের ক্রম ডিফল্ট করা হয়েছে");
+    });
+
+    /* PIN Pad */
+    function updatePinDots() { document.querySelectorAll("#pinDots .pin-dot").forEach((d, i) => d.classList.toggle("filled", i < pinBuffer.length)); }
+    /* Offline Sound Effects via Web Audio API (no external audio files needed) */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+    function playClickSound() {
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.055);
+      } catch (e) {}
+    }
+    function playTypeSound() {
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        const baseFreq = 680 + Math.random() * 180;
+        osc.frequency.setValueAtTime(baseFreq, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.025);
+        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.03);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.032);
+      } catch (e) {}
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button, .btn, .home-card-btn, .bnav-btn, .pin-key, .day-tab, .chip-btn, .salam-btn")) {
+        playClickSound();
+      }
+    }, true);
+    document.addEventListener("input", (e) => {
+      if (e.target.matches("input, textarea")) {
+        playTypeSound();
+      }
+    }, true);
+
+    let salamTimer = null;
+    function showSalamScreen() {
+      const s = document.getElementById("salamScreen");
+      s.classList.add("show");
+      clearTimeout(salamTimer);
+      salamTimer = setTimeout(() => s.classList.remove("show"), 2000);
+    }
+    document.getElementById("enterAppBtn").addEventListener("click", () => {
+      clearTimeout(salamTimer);
+      document.getElementById("salamScreen").classList.remove("show");
+    });
+
+    function verifyPin() {
+      if (pinBuffer === String(state.password || "1234")) {
+        document.getElementById("lockScreen").classList.add("unlocked");
+        pinBuffer = ""; updatePinDots();
+        showSalamScreen();
+      } else {
+        const w = document.getElementById("pinDots"); w.classList.add("error", "shake");
+        document.getElementById("lockErrorMsg").textContent = "ভুল পিন! আবার চেষ্টা করুন";
+        setTimeout(() => { w.classList.remove("error", "shake"); pinBuffer = ""; updatePinDots(); }, 480);
+      }
+    }
+    function pushPinDigit(d) { if (pinBuffer.length >= 4) return; pinBuffer += d; updatePinDots(); if (pinBuffer.length === 4) setTimeout(verifyPin, 120); }
+    document.getElementById("pinKeypad").addEventListener("click", e => {
+      const btn = e.target.closest(".pin-key"); if (!btn) return;
+      const d = btn.getAttribute("data-digit"), a = btn.getAttribute("data-action");
+      if (d !== null) pushPinDigit(d); else if (a === "clear") { pinBuffer = ""; updatePinDots(); } else if (a === "back") { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
+    });
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("lockScreen").classList.contains("unlocked")) return;
+      if (/^[0-9]$/.test(e.key)) pushPinDigit(e.key); else if (e.key === "Backspace") { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
+    });
+    document.getElementById("lockNowBtn").addEventListener("click", () => { pinBuffer = ""; updatePinDots(); document.getElementById("lockErrorMsg").textContent = ""; document.getElementById("lockScreen").classList.remove("unlocked"); });
+
+    /* Navigation & Renders */
+    function switchTab(tab) {
+      if (!TAB_TITLES[tab]) tab = "dashboard";
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("sec-" + tab).classList.add("active");
+      document.getElementById("pageTitle").textContent = TAB_TITLES[tab];
+      document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-goto") === tab));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll("[data-goto]").forEach(el => { if (!el.dataset.gotoBound) { el.dataset.gotoBound = "1"; el.addEventListener("click", () => switchTab(el.getAttribute("data-goto"))); } });
+
+    function fillBatchSelects() {
+      ["stBatch", "attBatch", "rtBatch", "smsBatchSelect"].forEach(id => {
+        const sel = document.getElementById(id); const prev = sel.value; sel.innerHTML = "";
+        if (id === "attBatch") {
+          const allOpt = document.createElement("option");
+          allOpt.value = "__ALL__";
+          allOpt.textContent = "সকল শিক্ষার্থী (একসাথে)";
+          sel.appendChild(allOpt);
+        }
+        state.batches.forEach(b => { const o = document.createElement("option"); o.value = b.name; o.textContent = `${b.name} (${b.time})`; sel.appendChild(o); });
+        if (state.batches.some(b => b.name === prev)) sel.value = prev;
+      });
+      const stBatchEl = document.getElementById("stBatch");
+      const stRollEl = document.getElementById("stRoll");
+      if (stBatchEl && stRollEl && !stRollEl.value.trim()) {
+        stRollEl.value = getNextAutoRoll(stBatchEl.value);
+      }
+    }
+    function fillStudentSelects() {
+      ["feeStudent", "exStudent", "smsStudentSelect", "pdfStudentSelect"].forEach(id => {
+        const sel = document.getElementById(id); const prev = sel.value; sel.innerHTML = "";
+        state.students.forEach(s => { const o = document.createElement("option"); o.value = s.id; o.textContent = `${s.roll} — ${s.name} (${s.batch})`; sel.appendChild(o); });
+        if (state.students.some(s => s.id === prev)) sel.value = prev;
+      });
+      if (!document.getElementById("smsMessageBox").value && state.students[0]) {
+        document.getElementById("smsMessageBox").value = withSalam(buildTemplateMessage(state.students[0], document.getElementById("smsTemplateType").value));
+      }
+      updateSmsPreview();
+    }
+
+    function renderRoutine() {
+      const tabs = document.getElementById("routineDayTabs"); tabs.innerHTML = "";
+      ["সব দিন"].concat(DAYS_BN).forEach(day => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "day-tab" + (activeRoutineDay === day ? " active" : "");
+        b.textContent = day; b.onclick = () => { activeRoutineDay = day; renderRoutine(); }; tabs.appendChild(b);
+      });
+      const tbody = document.getElementById("routineTableBody"); tbody.innerHTML = "";
+      const list = state.routine
+        .filter(r => activeRoutineDay === "সব দিন" || r.day === activeRoutineDay)
+        .slice()
+        .sort((a, b) => DAYS_BN.indexOf(a.day) - DAYS_BN.indexOf(b.day));
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);">এই বারে কোনো ক্লাস রুটিন নেই</td></tr>'; return; }
+      list.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><span class="badge badge-green">${r.day}</span></td><td><strong>${r.time}</strong></td><td>${r.batch}</td><td>${r.subject}</td>`;
+        const td = document.createElement("td"); const del = document.createElement("button");
+        del.className = "btn btn-danger btn-sm"; del.innerHTML = `<svg class="ico"><use href="#i-trash"/></svg>মুছুন`;
+        del.onclick = () => { state.routine = state.routine.filter(x => x.id !== r.id); saveState(); };
+        td.appendChild(del); tr.appendChild(td); tbody.appendChild(tr);
+      });
+    }
+
+    function renderStudents() {
+      const q = (document.getElementById("searchStudent").value || "").toLowerCase();
+      const tbody = document.getElementById("studentsTableBody"); tbody.innerHTML = "";
+      state.students.filter(s => !q || s.name.toLowerCase().includes(q) || String(s.roll).includes(q)).forEach(s => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${s.roll}</strong></td><td>${s.name}</td><td><span class="badge badge-green">${s.batch}</span></td><td>${s.phone}</td><td>৳${s.fee}</td>`;
+        const td = document.createElement("td"); const del = document.createElement("button");
+        del.className = "btn btn-danger btn-sm"; del.innerHTML = `<svg class="ico"><use href="#i-trash"/></svg>মুছুন`;
+        del.onclick = () => { state.students = state.students.filter(x => x.id !== s.id); saveState(); };
+        td.appendChild(del); tr.appendChild(td); tbody.appendChild(tr);
+      });
+    }
+
+    function renderBatches() {
+      const tbody = document.getElementById("batchesTableBody"); tbody.innerHTML = "";
+      state.batches.forEach((b, i) => {
+        const count = state.students.filter(s => s.batch === b.name).length;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${i + 1}</td><td><strong>${b.name}</strong></td><td>${b.time}</td><td>${count} জন</td>`;
+        const td = document.createElement("td");
+        td.style.display = "flex"; td.style.gap = "6px";
+        const edit = document.createElement("button");
+        edit.className = "btn btn-outline btn-sm"; edit.textContent = "এডিট";
+        edit.onclick = () => {
+          const newName = prompt("নতুন ব্যাচের নাম:", b.name);
+          if (newName === null) return;
+          const trimmedName = newName.trim() || b.name;
+          const newTime = prompt("নতুন সময়:", b.time);
+          if (newTime === null) return;
+          const trimmedTime = newTime.trim() || b.time;
+          const oldName = b.name;
+          b.name = trimmedName;
+          b.time = trimmedTime;
+          if (oldName !== trimmedName) {
+            state.students.forEach(s => { if (s.batch === oldName) s.batch = trimmedName; });
+            state.routine.forEach(r => { if (r.batch === oldName) r.batch = trimmedName; });
+            const newAtt = {};
+            Object.keys(state.attendance).forEach(k => {
+              if (k.endsWith("_" + oldName)) {
+                const prefix = k.slice(0, -(oldName.length + 1));
+                newAtt[prefix + "_" + trimmedName] = state.attendance[k];
+              } else {
+                newAtt[k] = state.attendance[k];
+              }
+            });
+            state.attendance = newAtt;
+          }
+          saveState();
+          showToast("ব্যাচ আপডেট হয়েছে");
+        };
+        const del = document.createElement("button");
+        del.className = "btn btn-danger btn-sm"; del.innerHTML = `<svg class="ico"><use href="#i-trash"/></svg>মুছুন`;
+        del.onclick = () => { if (state.batches.length <= 1) return showToast("অন্তত একটি ব্যাচ রাখুন"); state.batches = state.batches.filter(x => x.name !== b.name); saveState(); };
+        td.append(edit, del); tr.appendChild(td); tbody.appendChild(tr);
+      });
+    }
+
+    function renderAttendance() {
+      const dateInput = document.getElementById("attDate"); if (!dateInput.value) dateInput.value = todayISO();
+      const dateVal = dateInput.value;
+      const batchFilter = document.getElementById("attBatch").value || "__ALL__";
+      const tbody = document.getElementById("attendanceTableBody"); tbody.innerHTML = "";
+      tempAtt = {};
+      const list = batchFilter === "__ALL__" ? state.students : state.students.filter(s => s.batch === batchFilter);
+      list.forEach(s => {
+        const rec = state.attendance[dateVal + "_" + s.batch] || {};
+        const initial = rec._holiday ? "Leave" : (rec[s.id] || "Present");
+        tempAtt[s.id] = { batch: s.batch, status: initial };
+        const streak = getAbsentStreak(s.id, s.batch, dateVal);
+        const dayName = getBanglaDayName(dateVal) || "-";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${escapeHtml(s.roll)}</strong></td><td><strong>${escapeHtml(s.name)}</strong><br><span style="font-size:11.5px;color:var(--muted);">${escapeHtml(s.batch)}</span></td><td><strong>${escapeHtml(dateVal)}</strong><br><span class="badge badge-green">${escapeHtml(dayName)}</span></td><td><span class="badge ${streak >= 3 ? "badge-red" : "badge-green"}">${streak} দিন</span></td>`;
+
+        const tdSt = document.createElement("td");
+        tdSt.style.display = "flex";
+        tdSt.style.gap = "5px";
+        tdSt.style.flexWrap = "wrap";
+
+        const opts = [
+          { val: "Present", label: "P", cls: "btn-primary" },
+          { val: "Absent", label: "A", cls: "btn-red" },
+          { val: "Leave", label: "H", cls: "btn-outline" }
+        ];
+        const buttons = [];
+        const paintAll = () => {
+          buttons.forEach(({ b, val, cls }) => {
+            const active = tempAtt[s.id].status === val;
+            b.className = "btn btn-sm " + (active ? cls : "btn-outline");
+            if (active && val === "Leave") {
+              b.style.background = "#fef3c7";
+              b.style.color = "#b45309";
+              b.style.borderColor = "#f59e0b";
+            } else {
+              b.style.background = "";
+              b.style.color = "";
+              b.style.borderColor = "";
+            }
+          });
+        };
+        opts.forEach(o => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = o.label;
+          b.onclick = () => { tempAtt[s.id].status = o.val; paintAll(); };
+          buttons.push({ b, val: o.val, cls: o.cls });
+          tdSt.appendChild(b);
+        });
+        paintAll();
+
+        const tdSms = document.createElement("td");
+        const smsBtn = document.createElement("button");
+        smsBtn.type = "button";
+        smsBtn.className = "btn btn-outline btn-sm";
+        smsBtn.innerHTML = `<svg class="ico"><use href="#i-sms"/></svg>` + (streak >= 3 ? "৩+ SMS" : "SMS");
+        smsBtn.onclick = () => openSmsCenterWith(s.id, "absent3", { streak: Math.max(streak, 3) });
+        tdSms.appendChild(smsBtn);
+
+        tr.append(tdSt, tdSms);
+        tbody.appendChild(tr);
+      });
+    }
+
+    const MONTHS_BN = [
+      "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল",
+      "মে", "জুন", "জুলাই", "আগস্ট",
+      "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+    ];
+    const YEARS_BN = ["২০২৫", "২০২৬", "২০২৭", "২০২৮", "২০২৯", "২০৩০", "২০৩১", "২০৩২"];
+
+    function getStudentDueMonths(s) {
+      if (!state.studentDueMonths) state.studentDueMonths = {};
+      if (!Array.isArray(state.studentDueMonths[s.id])) {
+        state.studentDueMonths[s.id] = ["নভেম্বর ২০২৬"];
+      }
+      return state.studentDueMonths[s.id];
+    }
+
+    function calcStudentMultiMonthDue(s, months) {
+      return months.reduce((sum, m) => {
+        const paid = state.fees
+          .filter(f => f.studentId === s.id && String(f.month || "").trim() === String(m).trim())
+          .reduce((a, f) => a + Number(f.amount || 0), 0);
+        return sum + Math.max(0, Number(s.fee || 0) - paid);
+      }, 0);
+    }
+
+    function renderDueList() {
+      const tbody = document.getElementById("dueTableBody");
+      const badge = document.getElementById("dueCountBadge");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+      let activeCount = 0;
+
+      state.students.forEach(s => {
+        const months = getStudentDueMonths(s);
+        const totalDue = calcStudentMultiMonthDue(s, months);
+        if (totalDue > 0) activeCount++;
+
+        const tr = document.createElement("tr");
+        const tdSt = document.createElement("td");
+        tdSt.innerHTML = `<strong>${escapeHtml(s.name)}</strong><br><span style="font-size:12px;color:var(--muted);">রোল: ${escapeHtml(s.roll)} • ${escapeHtml(s.batch)}</span>`;
+
+        const tdMonths = document.createElement("td");
+        const wrap = document.createElement("div");
+        wrap.className = "due-month-select-wrap";
+
+        const pickerRow = document.createElement("div");
+        pickerRow.className = "due-picker-row";
+
+        const sel = document.createElement("select");
+        sel.className = "due-month-picker";
+        sel.innerHTML = `<option value="">মাস সিলেক্ট...</option>` +
+          MONTHS_BN.map(m => `<option value="${m}">${m}</option>`).join("");
+
+        const yearSel = document.createElement("select");
+        yearSel.className = "due-year-picker";
+        yearSel.innerHTML = YEARS_BN.map(y => `<option value="${y}"${y === "২০২৬" ? " selected" : ""}>${y}</option>`).join("");
+
+        const addSelectedMonthYear = () => {
+          const m = sel.value;
+          const y = yearSel.value || "২০২৬";
+          if (!m) return;
+          const val = `${m} ${y}`;
+          const arr = getStudentDueMonths(s);
+          if (!arr.includes(val)) {
+            arr.push(val);
+            saveState();
+          }
+          sel.value = "";
+        };
+
+        sel.addEventListener("change", addSelectedMonthYear);
+        yearSel.addEventListener("change", () => {
+          if (sel.value) addSelectedMonthYear();
+        });
+
+        pickerRow.append(sel, yearSel);
+
+        const chips = document.createElement("div");
+        chips.className = "due-chips-row";
+        months.forEach(m => {
+          const chip = document.createElement("span");
+          chip.className = "due-chip";
+          chip.innerHTML = `${escapeHtml(m)} `;
+          const x = document.createElement("button");
+          x.type = "button";
+          x.className = "due-chip-x";
+          x.textContent = "×";
+          x.title = "মাস সরান";
+          x.onclick = () => {
+            state.studentDueMonths[s.id] = getStudentDueMonths(s).filter(item => item !== m);
+            saveState();
+          };
+          chip.appendChild(x);
+          chips.appendChild(chip);
+        });
+
+        wrap.append(pickerRow, chips);
+        tdMonths.appendChild(wrap);
+
+        const tdAmt = document.createElement("td");
+        tdAmt.innerHTML = `<span class="due-amount-val">৳${totalDue.toLocaleString("bn-BD")}</span>`;
+
+        const tdSms = document.createElement("td");
+        tdSms.style.display = "flex";
+        tdSms.style.gap = "6px";
+        tdSms.style.flexWrap = "wrap";
+
+        if (totalDue > 0) {
+          const payBtn = document.createElement("button");
+          payBtn.type = "button";
+          payBtn.className = "btn btn-primary btn-sm";
+          payBtn.innerHTML = `<svg class="ico"><use href="#i-check"/></svg>জমা দিন`;
+          payBtn.onclick = () => {
+            months.forEach(m => {
+              const paidForM = state.fees
+                .filter(f => f.studentId === s.id && String(f.month || "").trim() === String(m).trim())
+                .reduce((a, f) => a + Number(f.amount || 0), 0);
+              const dueForM = Math.max(0, Number(s.fee || 0) - paidForM);
+              if (dueForM > 0) {
+                state.fees.unshift({
+                  id: "RCP-" + String(Date.now()).slice(-4) + Math.floor(Math.random() * 10),
+                  studentId: s.id,
+                  studentName: s.name,
+                  roll: s.roll,
+                  month: m,
+                  amount: dueForM,
+                  method: "নগদ",
+                  paidDate: todayISO(),
+                  paidDay: getBanglaDayName(todayISO())
+                });
+              }
+            });
+            saveState();
+            showToast(`${s.name}-এর ৳${totalDue} জমা নেওয়া হয়েছে`);
+          };
+          tdSms.appendChild(payBtn);
+        } else {
+          const paidBadge = document.createElement("span");
+          paidBadge.className = "badge badge-green";
+          paidBadge.textContent = "পরিশোধিত";
+          tdSms.appendChild(paidBadge);
+        }
+
+        const smsBtn = document.createElement("button");
+        smsBtn.type = "button";
+        smsBtn.className = "btn btn-outline btn-sm";
+        smsBtn.innerHTML = `<svg class="ico"><use href="#i-sms"/></svg>SMS`;
+        smsBtn.onclick = () => {
+          const mStr = months.length ? months.join(", ") : "ডিসেম্বর ২০২৬";
+          openSmsCenterWith(s.id, totalDue > 0 ? "due" : "paid", { monthsStr: mStr, amount: totalDue > 0 ? totalDue : s.fee });
+        };
+        tdSms.appendChild(smsBtn);
+
+        tr.append(tdSt, tdMonths, tdAmt, tdSms);
+        tbody.appendChild(tr);
+      });
+
+      if (badge) badge.textContent = `${activeCount} জন`;
+      if (!state.students.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);">কোনো শিক্ষার্থী নেই</td></tr>`;
+      }
+    }
+
+    function renderFees() {
+      const total = state.fees.reduce((sum, f) => sum + Number(f.amount || 0), 0);
+      document.getElementById("kpiTotalPaid").textContent = "৳" + total.toLocaleString("bn-BD");
+      document.getElementById("kpiTotalStudents").textContent = state.students.length + " জন";
+      renderDueList();
+      const tbody = document.getElementById("feesTableBody"); tbody.innerHTML = "";
+      state.fees.forEach(f => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${f.id}</strong></td><td>${f.studentName} (${f.roll})</td><td>${f.month}</td><td>৳${f.amount}</td><td>${f.method}</td>`;
+        const td = document.createElement("td");
+        const sms = document.createElement("button"); sms.className = "btn btn-outline btn-sm"; sms.innerHTML = `<svg class="ico"><use href="#i-sms"/></svg>বকেয়া`;
+        sms.onclick = () => openSmsCenterWith(f.studentId, "due", { month: f.month, amount: f.amount });
+        const del = document.createElement("button"); del.className = "btn btn-danger btn-sm"; del.innerHTML = `<svg class="ico"><use href="#i-trash"/></svg>মুছুন`;
+        del.onclick = () => { state.fees = state.fees.filter(x => x.id !== f.id); saveState(); };
+        td.append(sms, " ", del); tr.appendChild(td); tbody.appendChild(tr);
+      });
+    }
+
+    function renderExams() {
+      const tbody = document.getElementById("examsTableBody"); tbody.innerHTML = "";
+      state.exams.slice().sort((a, b) => b.pct - a.pct).forEach((ex, i) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>#${i + 1}</td><td>${ex.studentName} (${ex.roll})</td><td>${ex.title} — ${ex.subject}</td><td>${ex.examDate || "-"} • ${ex.examTime || "-"}</td><td>${ex.obtained}/${ex.full}</td><td><span class="badge badge-green">${ex.grade}</span></td>`;
+        const td = document.createElement("td");
+        const sms = document.createElement("button"); sms.className = "btn btn-outline btn-sm"; sms.innerHTML = `<svg class="ico"><use href="#i-sms"/></svg>SMS`;
+        sms.onclick = () => openSmsCenterWith(ex.studentId, "result", { exam: Object.assign({}, ex, { rank: i + 1 }) });
+        const del = document.createElement("button"); del.className = "btn btn-danger btn-sm"; del.innerHTML = `<svg class="ico"><use href="#i-trash"/></svg>মুছুন`;
+        del.onclick = () => { state.exams = state.exams.filter(x => x.id !== ex.id); saveState(); };
+        td.append(sms, " ", del); tr.appendChild(td); tbody.appendChild(tr);
+      });
+    }
+
+
+    function getProfileSelectedMonthLabel() {
+      const m = document.getElementById("profileReportMonth")?.value || "ALL";
+      const y = document.getElementById("profileReportYear")?.value || "২০২৬";
+      if (m === "ALL") return "ALL";
+      return `${m} ${y}`;
+    }
+
+    function getProfileMonthKey(monthLabel) {
+      if (!monthLabel || monthLabel === "ALL") return "";
+      const parts = String(monthLabel).trim().split(/\s+/);
+      const mName = parts[0] || "";
+      const yBn = parts[1] || "২০২৬";
+      const mMap = {
+        "জানুয়ারি": "01", "ফেব্রুয়ারি": "02", "মার্চ": "03", "এপ্রিল": "04",
+        "মে": "05", "জুন": "06", "জুলাই": "07", "আগস্ট": "08",
+        "সেপ্টেম্বর": "09", "অক্টোবর": "10", "নভেম্বর": "11", "ডিসেম্বর": "12"
+      };
+      const yEn = yBn.replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+      return mMap[mName] ? `${yEn}-${mMap[mName]}` : "";
+    }
+
+    function renderProfileFullReport() {
+      const roll = document.getElementById("profileRollInput").value.trim();
+      const selMonth = getProfileSelectedMonthLabel();
+      const ym = getProfileMonthKey(selMonth);
+      const box = document.getElementById("profileFullReportBox");
+      if (!box) return;
+      const st = state.students.find(s => String(s.roll).trim() === roll) || state.students[0];
+      if (!st) {
+        box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">রিপোর্ট তৈরির জন্য শিক্ষার্থী পাওয়া যায়নি</div>';
+        return;
+      }
+      const stFees = state.fees.filter(f => f.studentId === st.id && (selMonth === "ALL" || String(f.month || "").trim() === selMonth));
+      const totalPaid = stFees.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const dueMonths = selMonth === "ALL" ? getStudentDueMonths(st) : [selMonth];
+      const totalDue = calcStudentMultiMonthDue(st, dueMonths);
+
+      let presentDays = 0, absentDays = 0, leaveDays = 0;
+      Object.keys(state.attendance).forEach(k => {
+        const idx = k.indexOf("_");
+        if (idx === -1) return;
+        const d = k.slice(0, idx);
+        if (selMonth !== "ALL" && ym && !d.startsWith(ym)) return;
+        const rec = state.attendance[k];
+        if (!rec || typeof rec !== "object") return;
+        const val = rec[st.id];
+        if (val === "Present") presentDays++;
+        else if (val === "Absent") absentDays++;
+        else if (val === "Leave" || rec._holiday) leaveDays++;
+      });
+
+      const stExams = state.exams.filter(ex => ex.studentId === st.id && (selMonth === "ALL" || !ym || String(ex.examDate || "").startsWith(ym)));
+      const obtSum = stExams.reduce((a, b) => a + Number(b.obtained || 0), 0);
+      const fullSum = stExams.reduce((a, b) => a + Number(b.full || 0), 0);
+      const avgPct = fullSum > 0 ? Math.round((obtSum / fullSum) * 100) : 0;
+
+      box.innerHTML = `
+        <div class="card" style="border:2px solid var(--bd-green);">
+          <div class="card-header">
+            <h3 class="card-title"><svg class="ico"><use href="#i-award"/></svg>শিক্ষার্থীর রিপোর্ট (${escapeHtml(selMonth === "ALL" ? "সব মাস" : selMonth)})</h3>
+            <span class="badge badge-green">রোল: ${escapeHtml(st.roll)}</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>নাম</th><td>${escapeHtml(st.name)}</td><th>ব্যাচ ও শ্রেণি</th><td>${escapeHtml(st.batch)} • ${escapeHtml(st.className)}</td></tr>
+                <tr><th>ভর্তির তারিখ</th><td>${escapeHtml(st.admissionDate || "-")}</td><th>অভিভাবকের মোবাইল</th><td>${escapeHtml(st.phone)}</td></tr>
+                <tr><th>মাসিক ফি</th><td>৳${st.fee}</td><th>জমা / বকেয়া</th><td>৳${totalPaid} / <span style="color:var(--bd-red-dark);font-weight:700;">৳${totalDue}</span></td></tr>
+                <tr><th>হাজিরা সারসংক্ষেপ</th><td colspan="3">উপস্থিত: ${presentDays} দিন • অনুপস্থিত: ${absentDays} দিন • ছুটি: ${leaveDays} দিন</td></tr>
+                <tr><th>পরীক্ষা সারসংক্ষেপ</th><td colspan="3">মোট পরীক্ষা: ${stExams.length}টি • মোট নম্বর: ${obtSum}/${fullSum} (${avgPct}%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function showProfile(roll) {
+      const st = state.students.find(s => String(s.roll).trim() === String(roll).trim());
+      const box = document.getElementById("profileContainer");
+      if (!st) { box.innerHTML = '<div class="card" style="text-align:center;color:var(--bd-red-dark);">এই রোলের কোনো শিক্ষার্থী পাওয়া যায়নি</div>'; return; }
+
+      const stFees = state.fees.filter(f => f.studentId === st.id);
+      const totalPaid = stFees.reduce((a, b) => a + Number(b.amount || 0), 0);
+
+      let presentDays = 0, absentDays = 0, leaveDays = 0;
+      Object.keys(state.attendance).forEach(k => {
+        const rec = state.attendance[k];
+        if (!rec || typeof rec !== "object") return;
+        const val = rec[st.id];
+        if (val === "Present") presentDays++;
+        else if (val === "Absent") absentDays++;
+        else if (val === "Leave" || rec._holiday) leaveDays++;
+      });
+
+      const feeRows = stFees.length
+        ? stFees.map(f => {
+            const pDate = f.paidDate || "-";
+            const pDay = f.paidDay || (f.paidDate ? getBanglaDayName(f.paidDate) : "-");
+            return `<tr><td>${escapeHtml(f.month)}</td><td>৳${f.amount}</td><td>${escapeHtml(f.method)}</td><td>${escapeHtml(pDate)}</td><td>${escapeHtml(pDay)}</td></tr>`;
+          }).join("")
+        : `<tr><td colspan="5" style="text-align:center;color:var(--muted);">এখনো কোনো বেতন জমার রেকর্ড নেই</td></tr>`;
+
+      const stExams = state.exams.filter(ex => ex.studentId === st.id);
+      const examRows = stExams.length
+        ? stExams.map(ex => {
+            const eDate = ex.examDate || "-";
+            const eDay = ex.examDate ? getBanglaDayName(ex.examDate) : "-";
+            return `<tr><td><strong>${escapeHtml(ex.title)}</strong></td><td>${escapeHtml(ex.subject)}</td><td>${ex.obtained}/${ex.full} (${ex.grade})</td><td>${escapeHtml(eDate)}</td><td>${escapeHtml(eDay)}</td></tr>`;
+          }).join("")
+        : `<tr><td colspan="5" style="text-align:center;color:var(--muted);">এখনো কোনো পরীক্ষার রেকর্ড নেই</td></tr>`;
+
+      box.innerHTML = `
+        <div class="card">
+          <h3 style="color:var(--bd-green-dark);">${escapeHtml(st.name)} (রোল: ${escapeHtml(st.roll)})</h3>
+          <p style="color:var(--muted); margin:6px 0;">ব্যাচ: ${escapeHtml(st.batch)} • শ্রেণি: ${escapeHtml(st.className)} • ভর্তির তারিখ: ${escapeHtml(st.admissionDate || "-")} • মোবাইল: ${escapeHtml(st.phone)}</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <span class="badge badge-green">মোট জমা: ৳${totalPaid}</span>
+            <span class="badge badge-red">মাসিক ফি: ৳${st.fee}</span>
+            <span class="badge badge-green">উপস্থিত: ${presentDays} দিন</span>
+            <span class="badge badge-red">অনুপস্থিত: ${absentDays} দিন</span>
+            <span class="badge badge-warn">ছুটি: ${leaveDays} দিন</span>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="sendProfileSmsBtn">
+              <svg class="ico"><use href="#i-sms"/></svg>
+              প্রোফাইল SMS পাঠান
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <h4 style="color:var(--bd-green-dark); margin-bottom:10px;">সকল মাসের বেতনের রেকর্ড (তারিখ ও বারসহ)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>মাস</th><th>টাকা</th><th>মাধ্যম</th><th>জমা দানের তারিখ</th><th>বার</th></tr></thead>
+              <tbody>${feeRows}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h4 style="color:var(--bd-green-dark); margin-bottom:10px;">পরীক্ষার ফলাফল (সাবজেক্ট, মান, তারিখ ও বারসহ)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>পরীক্ষা</th><th>বিষয়</th><th>প্রাপ্ত নম্বর / পূর্ণমান</th><th>তারিখ</th><th>বার</th></tr></thead>
+              <tbody>${examRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const profileSmsBtn = document.getElementById("sendProfileSmsBtn");
+      if (profileSmsBtn) {
+        profileSmsBtn.onclick = () => {
+          const dueMonths = getStudentDueMonths(st);
+          const totalDue = calcStudentMultiMonthDue(st, dueMonths);
+          const obtSum = stExams.reduce((a, b) => a + Number(b.obtained || 0), 0);
+          const fullSum = stExams.reduce((a, b) => a + Number(b.full || 0), 0);
+          const avgPct = fullSum > 0 ? Math.round((obtSum / fullSum) * 100) : 0;
+          const msg = `সম্মানিত অভিভাবক, ${st.name} (রোল: ${st.roll}, ব্যাচ: ${st.batch}, শ্রেণি: ${st.className})-এর প্রোফাইল সারসংক্ষেপ:
+মাসিক ফি: ৳${st.fee} | মোট জমা: ৳${totalPaid} | বকেয়া: ৳${totalDue}
+হাজিরা: উপস্থিত ${presentDays} দিন, অনুপস্থিত ${absentDays} দিন, ছুটি ${leaveDays} দিন
+পরীক্ষা: ${stExams.length}টি (${obtSum}/${fullSum}, গড় ${avgPct}%)
+
+${SMS_BRAND_PLAIN}`;
+          document.getElementById("smsAudienceMode").value = "single";
+          toggleSmsAudienceUI();
+          document.getElementById("smsStudentSelect").value = st.id;
+          document.getElementById("smsTemplateType").value = "custom";
+          document.getElementById("smsMessageBox").value = withSalam(msg);
+          updateSmsPreview();
+          switchTab("sms");
+        };
+      }
+    }
+
+
+    function renderMonthlyAttendanceSheet() {
+      const monthInput = document.getElementById("attSheetMonth");
+      const thead = document.getElementById("attSheetHead");
+      const tbody = document.getElementById("attSheetBody");
+      if (!monthInput || !thead || !tbody) return;
+      if (!monthInput.value) monthInput.value = todayISO().slice(0, 7);
+      const ym = monthInput.value;
+      const parts = ym.split("-");
+      const year = Number(parts[0]) || 2026;
+      const month = Number(parts[1]) || 12;
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      let headHtml = "<tr><th>রোল</th><th>শিক্ষার্থীর নাম</th>";
+      for (let d = 1; d <= 31; d++) {
+        headHtml += `<th style="text-align:center; padding:6px 5px; min-width:26px;">${d}</th>`;
+      }
+      headHtml += "</tr>";
+      thead.innerHTML = headHtml;
+
+      tbody.innerHTML = "";
+      if (!state.students.length) {
+        tbody.innerHTML = `<tr><td colspan="33" style="text-align:center;color:var(--muted);">কোনো শিক্ষার্থী নেই</td></tr>`;
+        return;
+      }
+
+      state.students.forEach(s => {
+        let rowHtml = `<td><strong>${escapeHtml(s.roll)}</strong></td><td><strong>${escapeHtml(s.name)}</strong></td>`;
+        for (let d = 1; d <= 31; d++) {
+          if (d > daysInMonth) {
+            rowHtml += `<td style="text-align:center; color:#ccc; padding:6px 5px;">-</td>`;
+            continue;
+          }
+          const iso = `${ym}-${String(d).padStart(2, "0")}`;
+          const rec = state.attendance[iso + "_" + s.batch];
+          let cell = "";
+          if (rec && typeof rec === "object") {
+            const val = rec._holiday ? "Leave" : rec[s.id];
+            if (val === "Present") cell = '<strong style="color:var(--bd-green);">P</strong>';
+            else if (val === "Absent") cell = '<strong style="color:var(--bd-red);">A</strong>';
+            else if (val === "Leave") cell = '<strong style="color:#b45309;">H</strong>';
+          }
+          rowHtml += `<td style="text-align:center; padding:6px 5px;">${cell}</td>`;
+        }
+        const tr = document.createElement("tr");
+        tr.innerHTML = rowHtml;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAttendanceDailyLog() {
+      const tbody = document.getElementById("attDailyLogTableBody");
+      if (!tbody) return;
+      const monthInput = document.getElementById("attReportMonth");
+      const ym = monthInput && monthInput.value ? monthInput.value : "";
+      const rows = [];
+      Object.keys(state.attendance).sort().reverse().forEach(k => {
+        const idx = k.indexOf("_");
+        if (idx === -1) return;
+        const d = k.slice(0, idx);
+        const b = k.slice(idx + 1);
+        if (ym && !d.startsWith(ym)) return;
+        const rec = state.attendance[k];
+        if (!rec || typeof rec !== "object") return;
+        const dayName = getBanglaDayName(d) || "-";
+        state.students.filter(s => s.batch === b).forEach(s => {
+          const val = rec._holiday ? "Leave" : rec[s.id];
+          if (!val) return;
+          rows.push({ date: d, day: dayName, roll: s.roll, name: s.name, batch: s.batch, status: val });
+        });
+      });
+      tbody.innerHTML = "";
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">এই মাসে এখনো প্রতিদিনের হাজিরার রেকর্ড নেই</td></tr>';
+        return;
+      }
+      rows.forEach(r => {
+        const tr = document.createElement("tr");
+        const stBadge = r.status === "Present"
+          ? '<span class="badge badge-green">উপস্থিত</span>'
+          : r.status === "Absent"
+            ? '<span class="badge badge-red">অনুপস্থিত</span>'
+            : '<span class="badge badge-warn">ছুটি</span>';
+        tr.innerHTML = `<td><strong>${escapeHtml(r.date)}</strong></td><td>${escapeHtml(r.day)}</td><td>${escapeHtml(r.roll)}</td><td><strong>${escapeHtml(r.name)}</strong></td><td>${escapeHtml(r.batch)}</td><td>${stBadge}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderMonthlyAttendanceReport() {
+      const monthInput = document.getElementById("attReportMonth");
+      if (!monthInput) return;
+      if (!monthInput.value) monthInput.value = todayISO().slice(0, 7);
+      const ym = monthInput.value;
+      const tbody = document.getElementById("attReportTableBody");
+      const awardBox = document.getElementById("attAwardBox");
+      if (!tbody || !awardBox) return;
+
+      const stats = state.students.map(s => {
+        let present = 0, absent = 0, leave = 0;
+        Object.keys(state.attendance).forEach(k => {
+          const idx = k.indexOf("_");
+          if (idx === -1) return;
+          const d = k.slice(0, idx);
+          const b = k.slice(idx + 1);
+          if (!d.startsWith(ym) || b !== s.batch) return;
+          const rec = state.attendance[k];
+          if (!rec || typeof rec !== "object") return;
+          const val = rec[s.id];
+          if (val === "Present") present++;
+          else if (val === "Absent") absent++;
+          else if (val === "Leave" || rec._holiday) leave++;
+        });
+        const perfect = present > 0 && absent === 0;
+        return { s, present, absent, leave, perfect };
+      });
+
+      const awardees = stats.filter(x => x.perfect);
+      awardBox.innerHTML = `
+        <div style="padding:12px 14px; border-radius:14px; background:var(--bd-green-soft); border:1.5px solid var(--bd-green);">
+          <strong style="color:var(--bd-green-dark);">প্রতিদিন উপস্থিত পুরষ্কারপ্রাপ্ত শিক্ষার্থী (${awardees.length} জন):</strong>
+          <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
+            ${awardees.length
+              ? awardees.map(a => `<span class="badge badge-green">${escapeHtml(a.s.name)} (রোল: ${escapeHtml(a.s.roll)} • ${a.present} দিন)</span>`).join("")
+              : `<span style="font-size:13px; color:var(--muted);">এই মাসে এখনো শতভাগ উপস্থিতির তালিকা তৈরি হয়নি</span>`}
+          </div>
+        </div>
+      `;
+
+      tbody.innerHTML = "";
+      stats.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(item.s.roll)}</strong></td>
+          <td>${escapeHtml(item.s.name)} <span style="font-size:11.5px;color:var(--muted);">(${escapeHtml(item.s.batch)})</span></td>
+          <td><span class="badge badge-green">${item.present}</span></td>
+          <td><span class="badge badge-red">${item.absent}</span></td>
+          <td><span class="badge badge-warn">${item.leave}</span></td>
+          <td>${item.perfect ? `<span class="badge badge-green">পুরষ্কার যোগ্য</span>` : `<span class="badge badge-red">নিয়মিত নয়</span>`}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAllResultReport() {
+      const tbody = document.getElementById("allResultReportBody");
+      if (!tbody) return;
+      const rows = state.students.map(s => {
+        const list = state.exams.filter(ex => ex.studentId === s.id);
+        const count = list.length;
+        const obtSum = list.reduce((a, b) => a + Number(b.obtained || 0), 0);
+        const fullSum = list.reduce((a, b) => a + Number(b.full || 0), 0);
+        const avgPct = fullSum > 0 ? Math.round((obtSum / fullSum) * 100) : 0;
+        return { s, count, obtSum, fullSum, avgPct };
+      }).sort((a, b) => b.avgPct - a.avgPct || b.obtSum - a.obtSum);
+
+      tbody.innerHTML = "";
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);">কোনো শিক্ষার্থী নেই</td></tr>`;
+        return;
+      }
+      rows.forEach((r, i) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>#${i + 1}</td>
+          <td><strong>${escapeHtml(r.s.roll)}</strong></td>
+          <td>${escapeHtml(r.s.name)}</td>
+          <td>${escapeHtml(r.s.batch)}</td>
+          <td>${r.count}টি</td>
+          <td>${r.obtSum}/${r.fullSum}</td>
+          <td><span class="badge badge-green">${r.avgPct}%</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+
+    function bnToEnDigits(str) {
+      return String(str || "").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+    }
+
+    function parseBatchStartMinutes(timeStr) {
+      if (!timeStr) return null;
+      const s = bnToEnDigits(timeStr);
+      const m = s.match(/(\d{1,2})\s*[:.]\s*(\d{2})/);
+      if (!m) return null;
+      let h = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      const isPM = /বিকাল|বিকেল|সন্ধ্যা|রাত|pm/i.test(s);
+      const isAM = /সকাল|ভোর|দুপুর|am/i.test(s);
+      if (isPM && h < 12) h += 12;
+      else if (isAM && h === 12 && /রাত/i.test(s)) h = 0;
+      return h * 60 + min;
+    }
+
+
+    function toBnDigits(str) {
+      return String(str).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+    }
+    function updateLockClock() {
+      const el = document.getElementById("lockClockLine");
+      if (!el) return;
+      const now = new Date();
+      const days = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+      const months = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+      const dateStr = `${toBnDigits(now.getDate())} ${months[now.getMonth()]} ${toBnDigits(now.getFullYear())}`;
+      const timeStr = now.toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+      el.innerHTML = `<span class="lock-time-main">${escapeHtml(timeStr)}</span><span class="lock-meta-row"><span class="lock-date-chip">${escapeHtml(dateStr)}</span><span class="lock-day-chip">${escapeHtml(days[now.getDay()])}</span></span>`;
+    }
+
+    function updateTopbarNextBatch() {
+      const box = document.getElementById("topbarNextBatch");
+      const txt = document.getElementById("topbarNextBatchText");
+      if (!box || !txt) return;
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+
+      let match = null;
+      for (const b of state.batches) {
+        const startMin = parseBatchStartMinutes(b.time);
+        if (startMin === null) continue;
+        const diff = startMin - nowMin; // minutes until batch starts
+        // Show starting 20 minutes before up to when it starts (or during first 60 mins)
+        if (diff <= 20 && diff >= -60) {
+          if (!match || Math.abs(diff) < Math.abs(match.diff)) {
+            match = { batch: b, diff };
+          }
+        }
+      }
+
+      if (match) {
+        const status = match.diff > 0
+          ? `(${match.diff} মিনিট পর)`
+          : (match.diff === 0 ? "(এখন শুরু)" : "(চলছে)");
+        txt.textContent = `${match.batch.name} • ${match.batch.time} ${status}`;
+        box.style.display = "inline-flex";
+      } else {
+        box.style.display = "none";
+      }
+    }
+
+    function renderAll() {
+      renderHomeGrid(); renderHomeOrderManager(); fillBatchSelects(); fillStudentSelects();
+      renderRoutine(); renderStudents(); renderBatches(); renderAttendance(); renderMonthlyAttendanceReport(); renderMonthlyAttendanceSheet(); renderFees(); renderExams(); renderAllResultReport();
+      document.getElementById("homeSummarySub").textContent = `${state.students.length} জন শিক্ষার্থী • ${state.batches.length}টি ব্যাচ • ${state.routine.length}টি রুটিন ক্লাস`;
+      const totalStudents = state.students.length;
+      const tDate = todayISO();
+      let todayPresent = 0;
+      state.students.forEach(s => {
+        const rec = state.attendance[tDate + "_" + s.batch];
+        if (rec && !rec._holiday && rec[s.id] === "Present") todayPresent++;
+      });
+      const totalPaid = state.fees.reduce((sum, f) => sum + Number(f.amount || 0), 0);
+      let totalDue = 0;
+      state.students.forEach(s => {
+        totalDue += calcStudentMultiMonthDue(s, getStudentDueMonths(s));
+      });
+      const elSt = document.getElementById("heroTotalStudents");
+      const elPr = document.getElementById("heroTotalPresent");
+      const elFe = document.getElementById("heroTotalFees");
+      const elDu = document.getElementById("heroTotalDue");
+      if (elSt) elSt.textContent = `${toBnDigits(totalStudents)} জন`;
+      if (elPr) elPr.textContent = `${toBnDigits(todayPresent)} জন`;
+      if (elFe) elFe.textContent = `৳${totalPaid.toLocaleString("bn-BD")}`;
+      if (elDu) elDu.textContent = `৳${totalDue.toLocaleString("bn-BD")}`;
+      updateTopbarNextBatch();
+    }
+
+    document.querySelectorAll("#examTimeChips .chip-btn").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.getElementById("exCustomTime").value = chip.getAttribute("data-time");
+        document.querySelectorAll("#examTimeChips .chip-btn").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+      });
+    });
+
+    document.getElementById("sendExamNoticeBtn").addEventListener("click", () => {
+      const st = state.students.find(s => s.id === document.getElementById("exStudent").value) || state.students[0];
+      if (!st) return showToast("আগে শিক্ষার্থী যুক্ত করুন");
+      openSmsCenterWith(st.id, "exam", {
+        title: document.getElementById("exTitle").value.trim() || "মাসিক পরীক্ষা",
+        examDate: document.getElementById("exDate").value,
+        examTime: document.getElementById("exCustomTime").value.trim()
+      });
+    });
+
+    document.getElementById("homeRollJumpForm")?.addEventListener("submit", e => { e.preventDefault(); const r = document.getElementById("homeRollJumpInput").value; document.getElementById("profileRollInput").value = r; switchTab("profile"); showProfile(r); });
+    document.getElementById("profileLookupForm").addEventListener("submit", e => { e.preventDefault(); showProfile(document.getElementById("profileRollInput").value); });
+    document.getElementById("routineForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const checkedDays = Array.from(document.querySelectorAll(".rt-day-cb:checked")).map(cb => cb.value);
+      if (!checkedDays.length) return showToast("অন্তত একটি বার সিলেক্ট করুন");
+      const batch = document.getElementById("rtBatch").value;
+      const time = document.getElementById("rtTime").value.trim();
+      const subject = document.getElementById("rtSubject").value.trim();
+      checkedDays.forEach((day, i) => {
+        state.routine.push({ id: "rt_" + Date.now() + "_" + i, day, batch, time, subject });
+      });
+      document.getElementById("rtSubject").value = "";
+      saveState();
+      showToast(`${checkedDays.length}টি বারে ক্লাস রুটিন যুক্ত হয়েছে`);
+    });
+    document.getElementById("stBatch").addEventListener("change", e => {
+      document.getElementById("stRoll").value = getNextAutoRoll(e.target.value);
+    });
+    document.getElementById("studentForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const bName = document.getElementById("stBatch").value;
+      const rollVal = document.getElementById("stRoll").value.trim() || getNextAutoRoll(bName);
+      state.students.push({ id: "st_" + Date.now(), roll: rollVal, name: document.getElementById("stName").value.trim(), batch: bName, className: document.getElementById("stClass").value, admissionDate: document.getElementById("stAdmissionDate").value || todayISO(), phone: document.getElementById("stPhone").value.trim(), fee: Number(document.getElementById("stFee").value || 0) });
+      document.getElementById("stName").value = "";
+      saveState();
+      document.getElementById("stRoll").value = getNextAutoRoll(bName);
+      showToast(`শিক্ষার্থী যুক্ত হয়েছে (অটো রোল: ${rollVal})`);
+    });
+    document.getElementById("searchStudent").addEventListener("input", renderStudents);
+    document.getElementById("batchForm").addEventListener("submit", e => { e.preventDefault(); state.batches.push({ name: document.getElementById("batchNameInput").value.trim(), time: document.getElementById("batchTimeInput").value.trim() }); document.getElementById("batchNameInput").value = ""; saveState(); showToast("ব্যাচ যুক্ত হয়েছে"); });
+    document.getElementById("attDate").addEventListener("change", renderAttendance);
+    document.getElementById("attBatch").addEventListener("change", renderAttendance);
+    document.getElementById("markHolidayBtn").addEventListener("click", () => {
+      const dateVal = document.getElementById("attDate").value || todayISO();
+      Object.keys(tempAtt).forEach(sid => {
+        const b = tempAtt[sid].batch;
+        if (!state.attendance[dateVal + "_" + b]) state.attendance[dateVal + "_" + b] = {};
+        state.attendance[dateVal + "_" + b][sid] = "Leave";
+      });
+      saveState();
+      showToast("সকলকে ছুটি হিসেবে সেভ করা হয়েছে");
+    });
+    document.getElementById("saveAttendanceBtn").addEventListener("click", () => {
+      const dateVal = document.getElementById("attDate").value || todayISO();
+      Object.keys(tempAtt).forEach(sid => {
+        const { batch, status } = tempAtt[sid];
+        const key = dateVal + "_" + batch;
+        if (!state.attendance[key]) state.attendance[key] = {};
+        delete state.attendance[key]._holiday;
+        state.attendance[key][sid] = status;
+      });
+      saveState();
+      showToast("সকল শিক্ষার্থীর হাজিরা সেভ হয়েছে");
+    });
+    document.getElementById("feeForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const st = state.students.find(s => s.id === document.getElementById("feeStudent").value);
+      if (!st) return;
+      const d = todayISO();
+      state.fees.unshift({ id: "RCP-" + String(Date.now()).slice(-4), studentId: st.id, studentName: st.name, roll: st.roll, month: document.getElementById("feeMonth").value.trim(), amount: Number(document.getElementById("feeAmount").value || 0), method: document.getElementById("feeMethod").value, paidDate: d, paidDay: getBanglaDayName(d) });
+      saveState();
+      showToast("বেতন রসিদ সেভ হয়েছে");
+    });
+    document.getElementById("sendAllPaidSmsBtn").addEventListener("click", () => {
+      const paidStudents = state.students.filter(s => calcStudentMultiMonthDue(s, getStudentDueMonths(s)) === 0);
+      if (!paidStudents.length) return showToast("বর্তমানে কোনো পরিশোধকারী শিক্ষার্থী নেই");
+      const phones = paidStudents.map(s => s.phone).filter(Boolean);
+      const msg = `সম্মানিত অভিভাবক, আপনার সন্তানের কোচিং ফি নিয়মিত পরিশোধ করার জন্য আন্তরিক ধন্যবাদ।\n\n${SMS_BRAND_PLAIN}`;
+      document.getElementById("smsAudienceMode").value = "paid";
+      document.getElementById("smsTemplateType").value = "paid";
+      document.getElementById("smsMessageBox").value = withSalam(msg);
+      updateSmsPreview();
+      openSms(phones, msg);
+    });
+    document.getElementById("sendAllDueSmsBtn").addEventListener("click", () => {
+      const dueStudents = state.students.filter(s => calcStudentMultiMonthDue(s, getStudentDueMonths(s)) > 0);
+      if (!dueStudents.length) return showToast("বর্তমানে কোনো অপরিশোধকারী শিক্ষার্থী নেই");
+      const phones = dueStudents.map(s => s.phone).filter(Boolean);
+      const msg = `সম্মানিত অভিভাবক, আপনার সন্তানের বকেয়া কোচিং ফি অনুগ্রহ করে দ্রুত পরিশোধ করবেন।\n\n${SMS_BRAND_PLAIN}`;
+      document.getElementById("smsAudienceMode").value = "unpaid";
+      document.getElementById("smsTemplateType").value = "due";
+      document.getElementById("smsMessageBox").value = withSalam(msg);
+      updateSmsPreview();
+      openSms(phones, msg);
+    });
+    document.getElementById("examForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const st = state.students.find(s => s.id === document.getElementById("exStudent").value); if (!st) return;
+      const obt = Number(document.getElementById("exObtained").value || 0), full = Number(document.getElementById("exFull").value || 1), pct = Math.round((obt / full) * 100);
+      const grade = pct >= 80 ? "A+" : pct >= 70 ? "A" : pct >= 60 ? "A-" : pct >= 50 ? "B" : pct >= 40 ? "C" : pct >= 33 ? "D" : "F";
+      state.exams.push({
+        id: "ex_" + Date.now(), studentId: st.id, studentName: st.name, roll: st.roll,
+        title: document.getElementById("exTitle").value.trim(), subject: document.getElementById("exSubject").value.trim(),
+        examDate: document.getElementById("exDate").value || todayISO(),
+        examTime: document.getElementById("exCustomTime").value.trim() || "নির্ধারিত সময়",
+        obtained: obt, full, pct, grade
+      });
+      document.getElementById("exObtained").value = "";
+      saveState(); showToast("ফলাফল ও সময়সূচি সেভ হয়েছে");
+    });
+
+    document.getElementById("smsAudienceMode").addEventListener("change", updateSmsPreview);
+    document.getElementById("smsBatchSelect").addEventListener("change", updateSmsPreview);
+    document.getElementById("smsStudentSelect").addEventListener("change", () => { const st = state.students.find(s => s.id === document.getElementById("smsStudentSelect").value); const type = document.getElementById("smsTemplateType").value; if (st && type !== "custom") document.getElementById("smsMessageBox").value = withSalam(buildTemplateMessage(st, type)); updateSmsPreview(); });
+    document.getElementById("smsTemplateType").addEventListener("change", () => { const st = state.students.find(s => s.id === document.getElementById("smsStudentSelect").value); const type = document.getElementById("smsTemplateType").value; if (type !== "custom") document.getElementById("smsMessageBox").value = withSalam(buildTemplateMessage(st, type)); updateSmsPreview(); });
+    document.getElementById("smsMessageBox").addEventListener("input", updateSmsPreview);
+    document.getElementById("sendSmsBtn").addEventListener("click", () => { const targets = getTargetStudents(); if (!targets.length) return showToast("প্রাপক পাওয়া যায়নি"); openSms(targets.map(t => t.phone), document.getElementById("smsMessageBox").value); });
+    document.getElementById("sendAllSmsBtn").addEventListener("click", () => {
+      if (!state.students.length) return showToast("কোনো শিক্ষার্থী নেই");
+      document.getElementById("smsAudienceMode").value = "all"; updateSmsPreview();
+      openSms(state.students.map(s => s.phone), document.getElementById("smsMessageBox").value);
+    });
+    document.getElementById("copySmsBtn").addEventListener("click", () => { navigator.clipboard?.writeText(document.getElementById("smsPreviewText").innerText).catch(() => {}); showToast("SMS প্রিভিউ কপি হয়েছে"); });
+    document.getElementById("copyNumbersBtn").addEventListener("click", () => {
+      const nums = getTargetStudents().map(s => s.phone).filter(Boolean).join(", ");
+      if (!nums) return showToast("নম্বর পাওয়া যায়নি");
+      navigator.clipboard?.writeText(nums).catch(() => {}); showToast(`${getTargetStudents().length}টি নম্বর কপি হয়েছে`);
+    });
+
+    document.getElementById("pinChangeForm").addEventListener("submit", e => { e.preventDefault(); state.password = document.getElementById("newPinInput").value.trim(); e.target.reset(); saveState(); showToast("নতুন পিন সংরক্ষিত হয়েছে"); });
+    function getBackupFileName() {
+      const folder = (document.getElementById("pdfCenterFolderInput")?.value || document.getElementById("phoneSaveFolderInput")?.value || "RejaulsLearningPoint").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      return `${folder}-backup-${todayISO()}.json`;
+    }
+    function downloadBackupFallback() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = getBackupFileName();
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("ব্যাকআপ ডাউনলোড হয়েছে");
+    }
+    document.getElementById("exportBackupFolderBtn").addEventListener("click", async () => {
+      const fileName = getBackupFileName();
+      const jsonText = JSON.stringify(state, null, 2);
+      if (window.showDirectoryPicker) {
+        try {
+          const dirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+          const fileHandle = await dirHandle.getFileHandle(fileName, { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(jsonText);
+          await writable.close();
+          showToast(`"${dirHandle.name}" ফোল্ডারে ব্যাকআপ সেভ হয়েছে`);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return showToast("ফোল্ডার সিলেকশন বাতিল করা হয়েছে");
+        }
+      }
+      downloadBackupFallback();
+    });
+    document.getElementById("exportAllPdfBtn")?.addEventListener("click", () => {
+      const prevSections = Array.from(document.querySelectorAll(".section")).map(s => [s, s.classList.contains("active")]);
+      document.querySelectorAll(".section").forEach(s => s.classList.add("active"));
+      showToast("সব কিছু একসাথে PDF ডায়ালগ খুলছে — Save as PDF সিলেক্ট করুন");
+      const restore = () => {
+        prevSections.forEach(([s, wasActive]) => s.classList.toggle("active", wasActive));
+        window.removeEventListener("afterprint", restore);
+      };
+      window.addEventListener("afterprint", restore);
+      setTimeout(() => { window.print(); setTimeout(restore, 1200); }, 120);
+    });
+    document.getElementById("exportBackupBtn").addEventListener("click", downloadBackupFallback);
+
+    function exportSectionPdf(bodyClass, filePrefix) {
+      const folder = (document.getElementById("pdfCenterFolderInput")?.value || document.getElementById("phoneSaveFolderInput")?.value || "RejaulsLearningPoint").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      const prevTitle = document.title;
+      document.title = `${folder}_${filePrefix}_${todayISO()}`;
+      document.body.classList.add(bodyClass);
+      showToast(`ফোনে সেভ ফোল্ডার: ${folder} — Save as PDF সিলেক্ট করুন`);
+      const cleanup = () => {
+        document.body.classList.remove(bodyClass);
+        document.title = prevTitle;
+        window.removeEventListener("afterprint", cleanup);
+      };
+      window.addEventListener("afterprint", cleanup);
+      setTimeout(() => { window.print(); setTimeout(cleanup, 1200); }, 120);
+    }
+
+    document.getElementById("exportAttPdfBtn")?.addEventListener("click", () => exportSectionPdf("printing-attendance-pdf", "Attendance_Report"));
+    document.getElementById("exportFeesPdfBtn")?.addEventListener("click", () => exportSectionPdf("printing-fees-pdf", "Monthly_Fees_Report"));
+    document.getElementById("exportExamsPdfBtn")?.addEventListener("click", () => exportSectionPdf("printing-exams-pdf", "Exam_Results_Report"));
+    document.getElementById("exportProfilePdfBtn")?.addEventListener("click", () => {
+      const sid = document.getElementById("pdfStudentSelect")?.value;
+      const st = state.students.find(s => s.id === sid);
+      if (st) {
+        document.getElementById("profileRollInput").value = st.roll;
+        showProfile(st.roll);
+        renderProfileFullReport();
+      }
+      exportSectionPdf("printing-profile-pdf", st ? `Profile_${st.roll}_${st.name}` : "Student_Profile_Report");
+    });
+    document.getElementById("pdfCenterBackupBtn")?.addEventListener("click", downloadBackupFallback);
+
+    document.getElementById("exportRoutinePdfBtn")?.addEventListener("click", () => {
+      const prevDay = activeRoutineDay;
+      activeRoutineDay = "সব দিন";
+      renderRoutine();
+      document.body.classList.add("printing-routine-pdf");
+      showToast("রুটিনের PDF প্রিন্ট ডায়ালগ খুলছে — Save as PDF সিলেক্ট করুন");
+      const cleanup = () => {
+        document.body.classList.remove("printing-routine-pdf");
+        activeRoutineDay = prevDay;
+        renderRoutine();
+        window.removeEventListener("afterprint", cleanup);
+      };
+      window.addEventListener("afterprint", cleanup);
+      setTimeout(() => {
+        window.print();
+        setTimeout(cleanup, 1200);
+      }, 120);
+    });
+    document.getElementById("importFileInput").addEventListener("change", e => { const file = e.target.files[0]; if (!file) return; const r = new FileReader(); r.onload = ev => { try { state = Object.assign({}, defaultState, JSON.parse(ev.target.result)); saveState(); showToast("ব্যাকআপ রিস্টোর হয়েছে"); } catch (err) { showToast("ভুল ব্যাকআপ ফাইল"); } }; r.readAsText(file); });
+    document.getElementById("resetAllBtn").addEventListener("click", () => { if (!confirm("সব ডেটা রিসেট করতে চান?")) return; state = JSON.parse(JSON.stringify(defaultState)); saveState(); showToast("সব ডেটা রিসেট হয়েছে"); });
+
+    document.getElementById("exDate").value = todayISO();
+    document.getElementById("stAdmissionDate").value = todayISO();
+    document.getElementById("genAttReportBtn").addEventListener("click", () => { renderMonthlyAttendanceReport(); renderMonthlyAttendanceSheet(); showToast("মাসিক হাজিরার রিপোর্ট তৈরি হয়েছে"); });
+    document.getElementById("genAttSheetBtn")?.addEventListener("click", () => { renderMonthlyAttendanceSheet(); showToast("মাসিক হাজিরা শীট আপডেট হয়েছে"); });
+    document.getElementById("exportAttSheetOnlyPdfBtn")?.addEventListener("click", () => {
+      renderMonthlyAttendanceSheet();
+      exportSectionPdf("printing-att-sheet-only", "Monthly_Attendance_Sheet");
+    });
+    document.getElementById("attSheetMonth")?.addEventListener("change", renderMonthlyAttendanceSheet);
+    document.getElementById("genAllResultReportBtn").addEventListener("click", () => { renderAllResultReport(); showToast("সবার রেজাল্ট রিপোর্ট তৈরি হয়েছে"); });
+    document.getElementById("genProfileFullReportBtn").addEventListener("click", () => { renderProfileFullReport(); showToast("মাস অনুযায়ী রিপোর্ট তৈরি হয়েছে"); });
+    document.getElementById("profileReportMonth")?.addEventListener("change", renderProfileFullReport);
+    document.getElementById("profileReportYear")?.addEventListener("change", renderProfileFullReport);
+    document.getElementById("sendProfileMonthSmsBtn")?.addEventListener("click", () => {
+      const roll = document.getElementById("profileRollInput").value.trim();
+      const st = state.students.find(s => String(s.roll).trim() === roll) || state.students[0];
+      if (!st) return showToast("শিক্ষার্থী পাওয়া যায়নি");
+      const selMonth = getProfileSelectedMonthLabel();
+      const ym = getProfileMonthKey(selMonth);
+      const stFees = state.fees.filter(f => f.studentId === st.id && (selMonth === "ALL" || String(f.month || "").trim() === selMonth));
+      const totalPaid = stFees.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const dueMonths = selMonth === "ALL" ? getStudentDueMonths(st) : [selMonth];
+      const totalDue = calcStudentMultiMonthDue(st, dueMonths);
+      let p = 0, a = 0;
+      Object.keys(state.attendance).forEach(k => {
+        const idx = k.indexOf("_");
+        if (idx === -1) return;
+        const d = k.slice(0, idx);
+        if (selMonth !== "ALL" && ym && !d.startsWith(ym)) return;
+        const rec = state.attendance[k];
+        if (!rec || typeof rec !== "object") return;
+        if (rec[st.id] === "Present") p++;
+        else if (rec[st.id] === "Absent") a++;
+      });
+      const stExams = state.exams.filter(ex => ex.studentId === st.id && (selMonth === "ALL" || !ym || String(ex.examDate || "").startsWith(ym)));
+      const obtSum = stExams.reduce((x, y) => x + Number(y.obtained || 0), 0);
+      const fullSum = stExams.reduce((x, y) => x + Number(y.full || 0), 0);
+      const avgPct = fullSum > 0 ? Math.round((obtSum / fullSum) * 100) : 0;
+      const msg = `সম্মানিত অভিভাবক, ${st.name} (রোল: ${st.roll}, ব্যাচ: ${st.batch})-এর ${selMonth === "ALL" ? "সকল মাসের" : selMonth} রিপোর্ট:
+জমা: ৳${totalPaid} | বকেয়া: ৳${totalDue}
+হাজিরা: উপস্থিত ${p} দিন, অনুপস্থিত ${a} দিন
+পরীক্ষা: ${stExams.length}টি (${obtSum}/${fullSum}, গড় ${avgPct}%)
+
+${SMS_BRAND_PLAIN}`;
+      openSmsCenterWith(st.id, "custom", {});
+      document.getElementById("smsMessageBox").value = withSalam(msg);
+      updateSmsPreview();
+    });
+
+    function buildMonthlyReportText(monthLabel) {
+      const m = (monthLabel || document.getElementById("mrMonthInput")?.value || "ডিসেম্বর ২০২৬").trim();
+      const totalStudents = state.students.length;
+      const totalBatches = state.batches.length;
+      const monthFees = state.fees.filter(f => String(f.month || "").trim() === m);
+      const totalPaid = monthFees.reduce((a, b) => a + Number(b.amount || 0), 0);
+
+      let totalDue = 0, paidCount = 0, unpaidCount = 0;
+      state.students.forEach(s => {
+        const due = calcStudentMultiMonthDue(s, getStudentDueMonths(s));
+        totalDue += due;
+        if (due > 0) unpaidCount++;
+        else paidCount++;
+      });
+
+      const ymMatch = new Date().toISOString().slice(0, 7);
+      let absent3Plus = 0, perfectAward = 0;
+      state.students.forEach(s => {
+        const streak = getAbsentStreak(s.id, s.batch, todayISO());
+        if (streak >= 3) absent3Plus++;
+        let p = 0, a = 0;
+        Object.keys(state.attendance).forEach(k => {
+          const idx = k.indexOf("_");
+          if (idx === -1) return;
+          const d = k.slice(0, idx);
+          const b = k.slice(idx + 1);
+          if (!d.startsWith(ymMatch) || b !== s.batch) return;
+          const rec = state.attendance[k];
+          if (!rec || typeof rec !== "object") return;
+          if (rec[s.id] === "Present") p++;
+          else if (rec[s.id] === "Absent") a++;
+        });
+        if (p > 0 && a === 0) perfectAward++;
+      });
+
+      const examCount = state.exams.length;
+      const topExam = state.exams.slice().sort((a, b) => b.pct - a.pct)[0];
+      const topText = topExam ? `${topExam.studentName} (রোল: ${topExam.roll}, ${topExam.pct}%)` : "নেই";
+
+      return `রেজাউল'স লার্নিং পয়েন্ট — মাসিক রিপোর্ট (${m})
+ব্যাচ: ${totalBatches}টি | শিক্ষার্থী: ${totalStudents} জন
+বেতন আদায়: ৳${totalPaid} | মোট বকেয়া: ৳${totalDue}
+পরিশোধকারী: ${paidCount} জন | অপরিশোধকারী: ${unpaidCount} জন
+পুরস্কারযোগ্য: ${perfectAward} জন | ৩+ দিন অনুপস্থিত: ${absent3Plus} জন
+পরীক্ষা: ${examCount}টি | শীর্ষ: ${topText}
+
+${SMS_BRAND_PLAIN}`;
+    }
+
+    function renderMonthlyReportCard() {
+      const box = document.getElementById("mrPreviewText");
+      const lbl = document.getElementById("mrSummaryLabel");
+      if (!box) return;
+      const m = (document.getElementById("mrMonthInput")?.value || "ডিসেম্বর ২০২৬").trim();
+      if (lbl) lbl.textContent = `মাস: ${m}`;
+      box.innerHTML = renderSmsPreviewHtml(withSalam(buildMonthlyReportText(m)));
+    }
+
+    document.getElementById("genMonthlyReportBtn")?.addEventListener("click", () => {
+      renderMonthlyReportCard();
+      showToast("মাসিক রিপোর্ট আপডেট হয়েছে");
+    });
+
+    document.getElementById("sendMonthlyReportSmsBtn")?.addEventListener("click", () => {
+      const m = (document.getElementById("mrMonthInput")?.value || "ডিসেম্বর ২০২৬").trim();
+      const msg = buildMonthlyReportText(m);
+      document.getElementById("smsAudienceMode").value = "all";
+      toggleSmsAudienceUI();
+      document.getElementById("smsTemplateType").value = "custom";
+      document.getElementById("smsMessageBox").value = withSalam(msg);
+      updateSmsPreview();
+      switchTab("sms");
+      showToast("মাসিক রিপোর্ট SMS কেন্দ্রে যুক্ত হয়েছে");
+    });
+
+    renderMonthlyReportCard();
+    renderAll();
+    updateLockClock();
+    setInterval(updateLockClock, 1000);
+    updateTopbarNextBatch();
+    setInterval(updateTopbarNextBatch, 30000);
+  </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("Offline mode ready"))
+            .catch(error => console.error("Offline error:", error));
+    });
+}
+</script>
+</body>
+</html>
